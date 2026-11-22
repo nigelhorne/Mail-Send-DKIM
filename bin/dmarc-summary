@@ -26,6 +26,10 @@ my @OUR_IPS = qw(67.205.23.146);
 # Reporters send both plain and gzipped XML, so both are candidates.
 my @DEFAULT_GLOBS = ("$ENV{'HOME'}/Downloads/*.xml", "$ENV{'HOME'}/Downloads/*.xml.gz");
 
+# Company forms a registry appends to the same provider's name.
+my @LEGAL_SUFFIXES = qw(llc inc incorporated ltd limited gmbh bv b v sl s l ab oy as sas sarl
+	pty corp corporation co company plc ag srl spa kk pte llp);
+
 my @ours = @OUR_IPS;
 my $whois = 1;
 
@@ -43,6 +47,8 @@ if(!@files) {
 }
 
 my %OWNERS;
+my %BY_OWNER;
+my %LABEL;
 my %TOTAL = ('files' => 0, 'messages' => 0, 'ours' => 0, 'failing' => 0);
 
 foreach my $file (@files) {
@@ -52,6 +58,7 @@ foreach my $file (@files) {
 if(@files > 1) {
 	printf("\nTOTAL: %d files, %d messages, %d from our IPs, %d failing DMARC\n",
 		@TOTAL{qw(files messages ours failing)});
+	rollup();
 }
 
 exit(0);
@@ -118,14 +125,19 @@ sub summarise {
 		my $disposition = _field($evaluated, 'disposition') // '-';
 
 		my $is_ours = grep { $_ eq $ip } @ours;
+		my $who = owner($ip);
+		my $key = _owner_key($who);
 
 		$messages += $count;
 		$mine += $count if($is_ours);
 		$failing += $count if($dkim ne 'pass' && $spf ne 'pass');
+		$BY_OWNER{$key} += $count;
+		$LABEL{$key} = $who
+			if(!defined($LABEL{$key}) || length($who) > length($LABEL{$key}));
 
 		printf("\t%-15s %3d  %-6s %-9s %-11s %-4s %-31.31s %s\n",
 			$ip, $count, $dkim, $spf, $disposition,
-			$is_ours ? 'yes' : 'no', owner($ip), note($record, $domain));
+			$is_ours ? 'yes' : 'no', $who, note($record, $domain));
 	}
 
 	printf("\n\t%d message%s, %d from our IPs, %d failing DMARC\n",
@@ -135,6 +147,46 @@ sub summarise {
 	$TOTAL{'messages'} += $messages;
 	$TOTAL{'ours'} += $mine;
 	$TOTAL{'failing'} += $failing;
+}
+
+# One network can be most of the corpus without any single address being the
+# busiest, so the totals are also given by owner: the per-IP rows say who sent a
+# message, and this says how much of the traffic that owner accounts for.  The
+# name is not truncated, because a rollup that cuts two owners down to the same
+# 31 columns would silently add them together.
+sub rollup {
+	my $total = $TOTAL{'messages'} || 1;
+
+	printf("\n\t%-43s %8s  %s\n", 'OWNER', 'MESSAGES', 'SHARE');
+
+	foreach my $key (sort { $BY_OWNER{$b} <=> $BY_OWNER{$a} || $LABEL{$a} cmp $LABEL{$b} } keys %BY_OWNER) {
+		printf("\t%-43s %8d  %5.1f%%\n", $LABEL{$key}, $BY_OWNER{$key}, 100 * $BY_OWNER{$key} / $total);
+	}
+
+	return;
+}
+
+# One provider is spelled several ways by the registries: a range with an
+# OrgName gives DigitalOcean, LLC and the next, with only a NetName, gives
+# DIGITALOCEAN.  The rollup groups on this form - case, punctuation and a
+# trailing legal suffix taken off - so the provider is one line, while names
+# that describe different organisations stay apart.  The list lives with the
+# other settings at the top, because nothing below exit(0) is ever run.
+sub _owner_key {
+	my $name = shift;
+
+	my $key = lc($name // '');
+	$key =~ s/[^a-z0-9]+/ /g;
+	$key =~ s/\A\s+//;
+	$key =~ s/\s+\z//;
+
+	# Whole trailing words only, and repeatedly, so "Foo Co., Ltd." loses both.
+	my $suffix = join('|', map { quotemeta } @LEGAL_SUFFIXES);
+	1 while($key =~ s/(?:\A|\s)(?:$suffix)\z//);
+
+	$key =~ s/\s+\z//;
+
+	return length($key) ? $key : 'unknown';
 }
 
 # The signature evidence behind the verdicts.  A dkim=fail with no signature
@@ -333,6 +385,21 @@ the signature evidence behind the verdicts.
 A C<dkim=fail> row with C<unsigned> in the last column is a message that
 carried no signature at all - somebody else sending mail as our domain.  A row
 that names a signature and still fails is our own problem to investigate.
+
+When more than one report is read, the grand total is followed by a rollup by
+owner, largest first, with each owner's share of the messages read.  The
+per-IP rows say who sent a message; the rollup says how much of the traffic one
+network accounts for, which is what a decision to block a provider rests on.
+The owners are the ones in the OWNER column, so they come from the same whois
+lookup; under B<--no-whois> the rollup falls back to the reverse DNS names
+that column shows instead.
+
+Registries spell one provider several ways - a range with an C<OrgName> gives
+C<DigitalOcean, LLC> and the next, with only a C<NetName>, gives
+C<DIGITALOCEAN> - so the rollup groups names with the case, punctuation and a
+trailing legal suffix (C<LLC>, C<Ltd>, C<Inc> and the like) taken off, and
+prints the longest variant that was seen for each group.  Only the spelling is
+normalised: owners whose names differ in their words remain separate lines.
 
 =head1 OPTIONS
 

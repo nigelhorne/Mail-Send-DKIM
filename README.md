@@ -6,7 +6,7 @@ Mail::Send::DKIM - sign a message with DKIM and hand it to sendmail
 
 ## Version
 
-0.003.0
+0.004.0
 
 ## Synopsis
 
