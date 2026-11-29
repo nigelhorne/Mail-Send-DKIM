@@ -20,56 +20,60 @@ https://pjcj.net
 <h1>Branch Coverage</h1>
 <table>
 <tr><td class="h" align="right">File:</td><td align="left">bin/dmarc-summary</td></tr>
-<tr><td class="h" align="right">Coverage:</td><td align="left" class="c0">48.7%</td></tr>
+<tr><td class="h" align="right">Coverage:</td><td align="left" class="c0">55.8%</td></tr>
 </table>
 <div><br/></div>
 <table>
 <tr><th>line</th><th>%</th><th colspan="2">coverage</th><th>branch</th></tr>
-<tr><td class="h"><a id="L40">40</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless &amp;GetOptions(&quot;ours=s&quot;, sub {
+<tr><td class="h"><a id="L47">47</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless &amp;GetOptions(&quot;ours=s&quot;, sub {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;push @ours, grep({length $_;} split(/,/, $_[1], 0));
 }
-, &quot;no-whois&quot;, \$whois, &quot;help|h&quot;, sub {
+, &quot;no-whois&quot;, \$whois, &quot;max-age=i&quot;, \$max_age, &quot;help|h&quot;, sub {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pod2usage(&quot;-verbose&quot;, 1, &quot;-exitval&quot;, 0);
 }
 )</td></tr>
-<tr><td class="h"><a id="L42">42</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">@ARGV ? :</td></tr>
-<tr><td class="h"><a id="L43">43</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless (@files)</td></tr>
-<tr><td class="h"><a id="L44">44</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">@ARGV ? :</td></tr>
-<tr><td class="h"><a id="L58">58</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (@files &gt; 1)</td></tr>
-<tr><td class="h"><a id="L70">70</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless (defined $xml)</td></tr>
-<tr><td class="h"><a id="L80">80</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless ($xml =~ /\A\s*&lt;/)</td></tr>
-<tr><td class="h"><a id="L88">88</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (not $root or ref $root ne &quot;HASH&quot; or not defined $root-&gt;{&#39;name&#39;})</td></tr>
-<tr><td class="h"><a id="L132">132</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if $is_ours</td></tr>
-<tr><td class="h"><a id="L133">133</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if $dkim ne &quot;pass&quot; and $spf ne &quot;pass&quot;</td></tr>
-<tr><td class="h"><a id="L136">136</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if not defined $LABEL{$key} or length $who &gt; length $LABEL{$key}</td></tr>
-<tr><td class="h"><a id="L138">138</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">$is_ours ? :</td></tr>
-<tr><td class="h"><a id="L143">143</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">$messages == 1 ? :</td></tr>
-<tr><td class="h"><a id="L162">162</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $BY_OWNER{$b} &lt;=&gt; $BY_OWNER{$a}</td></tr>
-<tr><td class="h"><a id="L189">189</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">length $key ? :</td></tr>
-<tr><td class="h"><a id="L205">205</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (@signatures) { }</td></tr>
-<tr><td class="h"><a id="L217">217</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if defined $header_from and $header_from ne $domain</td></tr>
-<tr><td class="h"><a id="L223">223</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if defined $type and length $type</td></tr>
-<tr><td class="h"><a id="L234">234</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if exists $OWNERS{$ip}</td></tr>
-<tr><td class="h"><a id="L236">236</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless ($ip =~ /\A[0-9a-fA-F:.]+\z/)</td></tr>
-<tr><td class="h"><a id="L241">241</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ($whois)</td></tr>
-<tr><td class="h"><a id="L244">244</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $line =~ /\A([A-Za-z][A-Za-z -]*?)\s*:\s*(\S.*?)\s*\z/</td></tr>
-<tr><td class="h"><a id="L247">247</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">unless exists $seen{$key}</td></tr>
-<tr><td class="h"><a id="L252">252</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $seen{$key}</td></tr>
-<tr><td class="h"><a id="L255">255</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">$ip =~ /\A\d+\./ ? :</td></tr>
-<tr><td class="h"><a id="L266">266</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (-d $pattern) { }</td></tr>
+<tr><td class="h"><a id="L49">49</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">@ARGV ? :</td></tr>
+<tr><td class="h"><a id="L50">50</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless (@files)</td></tr>
+<tr><td class="h"><a id="L51">51</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">@ARGV ? :</td></tr>
+<tr><td class="h"><a id="L66">66</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (my $stale = _staleness($newest, $max_age))</td></tr>
+<tr><td class="h"><a id="L70">70</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (@files &gt; 1)</td></tr>
+<tr><td class="h"><a id="L82">82</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless (defined $xml)</td></tr>
+<tr><td class="h"><a id="L92">92</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless ($xml =~ /\A\s*&lt;/)</td></tr>
+<tr><td class="h"><a id="L100">100</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (not $root or ref $root ne &quot;HASH&quot; or not defined $root-&gt;{&#39;name&#39;})</td></tr>
+<tr><td class="h"><a id="L110">110</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if (defined $end and $end =~ /\A\d+\z/ and !defined($newest) || $end &gt; $newest)</td></tr>
+<tr><td class="h"><a id="L148">148</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $is_ours</td></tr>
+<tr><td class="h"><a id="L149">149</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if $dkim ne &quot;pass&quot; and $spf ne &quot;pass&quot;</td></tr>
+<tr><td class="h"><a id="L152">152</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if not defined $LABEL{$key} or length $who &gt; length $LABEL{$key}</td></tr>
+<tr><td class="h"><a id="L154">154</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$is_ours ? :</td></tr>
+<tr><td class="h"><a id="L159">159</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$messages == 1 ? :</td></tr>
+<tr><td class="h"><a id="L178">178</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $BY_OWNER{$b} &lt;=&gt; $BY_OWNER{$a}</td></tr>
+<tr><td class="h"><a id="L205">205</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">length $key ? :</td></tr>
+<tr><td class="h"><a id="L221">221</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (@signatures) { }</td></tr>
+<tr><td class="h"><a id="L233">233</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if defined $header_from and $header_from ne $domain</td></tr>
+<tr><td class="h"><a id="L239">239</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">if defined $type and length $type</td></tr>
+<tr><td class="h"><a id="L250">250</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if exists $OWNERS{$ip}</td></tr>
+<tr><td class="h"><a id="L252">252</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless ($ip =~ /\A[0-9a-fA-F:.]+\z/)</td></tr>
+<tr><td class="h"><a id="L257">257</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if ($whois)</td></tr>
+<tr><td class="h"><a id="L260">260</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $line =~ /\A([A-Za-z][A-Za-z -]*?)\s*:\s*(\S.*?)\s*\z/</td></tr>
+<tr><td class="h"><a id="L263">263</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">unless exists $seen{$key}</td></tr>
+<tr><td class="h"><a id="L268">268</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $seen{$key}</td></tr>
+<tr><td class="h"><a id="L271">271</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">$ip =~ /\A\d+\./ ? :</td></tr>
+<tr><td class="h"><a id="L282">282</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (-d $pattern) { }</td></tr>
 <tr><td class="h"></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">elsif ($pattern =~ /[*?\[]/) { }</td></tr>
-<tr><td class="h"><a id="L288">288</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless open my $handle, &quot;&lt;&quot;, $file</td></tr>
-<tr><td class="h"><a id="L294">294</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (defined $magic and $magic eq &quot;\37\213&quot;)</td></tr>
-<tr><td class="h"><a id="L296">296</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless IO::Uncompress::Gunzip::gunzip($file, \$xml)</td></tr>
-<tr><td class="h"><a id="L301">301</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless open my $plain, &quot;&lt;&quot;, $file</td></tr>
-<tr><td class="h"><a id="L316">316</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $node and ref $node eq &quot;HASH&quot;</td></tr>
-<tr><td class="h"><a id="L318">318</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if defined $_-&gt;{&#39;name&#39;}</td></tr>
+<tr><td class="h"><a id="L304">304</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless open my $handle, &quot;&lt;&quot;, $file</td></tr>
+<tr><td class="h"><a id="L310">310</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">if (defined $magic and $magic eq &quot;\37\213&quot;)</td></tr>
+<tr><td class="h"><a id="L312">312</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless IO::Uncompress::Gunzip::gunzip($file, \$xml)</td></tr>
+<tr><td class="h"><a id="L317">317</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless open my $plain, &quot;&lt;&quot;, $file</td></tr>
+<tr><td class="h"><a id="L332">332</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $node and ref $node eq &quot;HASH&quot;</td></tr>
+<tr><td class="h"><a id="L334">334</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if defined $_-&gt;{&#39;name&#39;}</td></tr>
 <tr><td class="h"></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $node-&gt;{&#39;children&#39;}</td></tr>
-<tr><td class="h"><a id="L334">334</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $node and ref $node eq &quot;HASH&quot;</td></tr>
-<tr><td class="h"><a id="L336">336</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">defined $_-&gt;{&#39;name&#39;} ? :</td></tr>
+<tr><td class="h"><a id="L350">350</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $node and ref $node eq &quot;HASH&quot;</td></tr>
+<tr><td class="h"><a id="L352">352</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">defined $_-&gt;{&#39;name&#39;} ? :</td></tr>
 <tr><td class="h"></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $node-&gt;{&#39;children&#39;}</td></tr>
-<tr><td class="h"><a id="L343">343</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $child</td></tr>
-<tr><td class="h"><a id="L355">355</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless defined $epoch and $epoch =~ /\A\d+\z/</td></tr>
+<tr><td class="h"><a id="L359">359</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $child</td></tr>
+<tr><td class="h"><a id="L374">374</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless defined $end</td></tr>
+<tr><td class="h"><a id="L377">377</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $age &gt; $max_age * 86400</td></tr>
+<tr><td class="h"><a id="L386">386</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless defined $epoch and $epoch =~ /\A\d+\z/</td></tr>
 </table>
 </body>
 </html>
