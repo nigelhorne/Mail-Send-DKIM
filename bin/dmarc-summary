@@ -19,9 +19,9 @@ use POSIX qw(strftime);
 use Socket qw(inet_aton AF_INET);
 use XML::PP;
 
-# Our sending addresses: the estate's VPS, which is the only host in the SPF
-# record.  Add more here or with --ours.
-my @OUR_IPS = qw(67.205.23.146);
+# Our sending addresses: the estate's VPS and the mail host the AWS image runs
+# on, both of which are in the SPF records.  Add more here or with --ours.
+my @OUR_IPS = qw(67.205.23.146 34.201.186.177);
 
 # Reporters send both plain and gzipped XML, so both are candidates.
 my @DEFAULT_GLOBS = ("$ENV{'HOME'}/Downloads/*.xml", "$ENV{'HOME'}/Downloads/*.xml.gz");
@@ -33,9 +33,16 @@ my @LEGAL_SUFFIXES = qw(llc inc incorporated ltd limited gmbh bv b v sl s l ab o
 my @ours = @OUR_IPS;
 my $whois = 1;
 
+# Reports are cut daily, so the newest window any of them covers is the only
+# evidence this has that reporting is still happening: a corpus that stops
+# moving looks like a quiet domain unless somebody reads the dates.  Three days
+# leaves room for a reporter to be late and is short enough to notice a silence.
+my $max_age = 3;	# days
+
 GetOptions(
 	'ours=s' => sub { push @ours, grep { length } split(/,/, $_[1]) },
 	'no-whois' => \$whois,
+	'max-age=i' => \$max_age,
 	'help|h' => sub { pod2usage(-verbose => 1, -exitval => 0) },
 ) or pod2usage(-verbose => 0, -exitval => 2);
 
@@ -50,9 +57,14 @@ my %OWNERS;
 my %BY_OWNER;
 my %LABEL;
 my %TOTAL = ('files' => 0, 'messages' => 0, 'ours' => 0, 'failing' => 0);
+my $newest;	# the end of the newest report window read, as an epoch
 
 foreach my $file (@files) {
 	summarise($file);
+}
+
+if(my $stale = _staleness($newest, $max_age)) {
+	warn "$stale\n";
 }
 
 if(@files > 1) {
@@ -94,6 +106,10 @@ sub summarise {
 	my $policy = _child($root, 'policy_published');
 	my $domain = _field($policy, 'domain') // '-';
 	my $dates = _child($metadata, 'date_range');
+	my $end = _field($dates, 'end');
+	if(defined($end) && $end =~ /\A\d+\z/ && (!defined($newest) || $end > $newest)) {
+		$newest = $end;
+	}
 
 	printf("\n%s\n", $file);
 	printf("\t%s <%s>  domain %s  p=%s sp=%s pct=%s adkim=%s aspf=%s\n",
@@ -108,7 +124,7 @@ sub summarise {
 	printf("\treport %s  %s -> %s\n\n",
 		_field($metadata, 'report_id') // '?',
 		_window(_field($dates, 'begin')),
-		_window(_field($dates, 'end')));
+		_window($end));
 
 	printf("\t%-15s %3s  %-6s %-9s %-11s %-4s %-31s %s\n",
 		'IP', 'N', 'DKIM', 'SPF', 'DISPOSITION', 'OURS', 'OWNER', 'NOTE');
@@ -349,6 +365,21 @@ sub _field {
 	return $text;
 }
 
+# A report covers one day and ends when that day did, so the newest end is when
+# a reporter last had something to say.  Undef while the corpus is current,
+# and the warning to give once it is not.
+sub _staleness {
+	my ($end, $max_age) = @_;
+
+	return unless(defined($end));
+
+	my $age = time() - $end;
+	return unless($age > $max_age * 86400);
+
+	return sprintf('Warning: the newest report period ends %s, %d days ago; DMARC reporting may have stopped (--max-age=%d)',
+		_window($end), int($age / 86400), $max_age);
+}
+
 sub _window {
 	my $epoch = shift;
 
@@ -372,6 +403,9 @@ dmarc-summary - summarise DMARC aggregate reports, one row per source IP
 
 	# one file, with an extra address counted as ours
 	dmarc-summary --ours=192.0.2.10 '~/Downloads/*.xml'
+
+	# complain when the newest report read is more than two days old
+	dmarc-summary --max-age=2
 
 =head1 DESCRIPTION
 
@@ -401,6 +435,12 @@ trailing legal suffix (C<LLC>, C<Ltd>, C<Inc> and the like) taken off, and
 prints the longest variant that was seen for each group.  Only the spelling is
 normalised: owners whose names differ in their words remain separate lines.
 
+A report covers one day, so the newest window in the corpus is evidence that
+reporting is still going on.  When the newest window read ended more than
+B<--max-age> days ago the programme warns on standard error: either nothing is
+being sent as the domain, or the reports are not arriving.  A silence nobody
+notices is what this check is for.
+
 =head1 OPTIONS
 
 =over 4
@@ -408,12 +448,17 @@ normalised: owners whose names differ in their words remain separate lines.
 =item B<--ours>=I<address>[,I<address>...]
 
 Add source addresses that count as ours.  Defaults to the estate's VPS,
-67.205.23.146; repeatable.
+67.205.23.146, and the AWS mail host, 34.201.186.177; repeatable.
 
 =item B<--no-whois>
 
 Do not look up the owner of each source address.  Faster, and useful when the
 whois servers are unreachable or the output is not wanted.
+
+=item B<--max-age>=I<days>
+
+Warn when the newest report period read ended more than I<days> days ago.
+Defaults to 3.
 
 =item B<-h>, B<--help>
 
@@ -445,7 +490,9 @@ F<~/Downloads> is read, and F<~> is B<HOME>.
 =head1 EXIT STATUS
 
 0 when the reports that could be read were summarised, including when some
-files were skipped for not being reports.
+files were skipped for not being reports.  A corpus whose newest report is
+older than B<--max-age> days is a warning on standard error, not a different
+status: the reports that were read were summarised.
 
 2 when the options were not usable, or when there were no report files to read
 at all.

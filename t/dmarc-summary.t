@@ -25,6 +25,11 @@ plan skip_all => "Cannot find $SCRIPT" unless(-r $SCRIPT);
 my $TMP = tempdir(CLEANUP => 1);
 my $STUBS = File::Spec->catdir($TMP, 'bin');
 
+# The window every report covers.  The staleness check reads the newest one it
+# has seen, so the tests that are not about it use a window that has just
+# ended, and the ones that are move it into the past.
+our $PERIOD = {'begin' => time() - 86400, 'end' => time()};
+
 sub slurp
 {
 	my $path = shift;
@@ -56,6 +61,9 @@ sub spew
 sub report_xml
 {
 	my (@records) = @_;
+
+	my $begin = $PERIOD->{'begin'};
+	my $end = $PERIOD->{'end'};
 
 	my $body = join('', map {
 		my $ip = $_->{'ip'};
@@ -93,8 +101,8 @@ RECORD
     <email>noreply-dmarc-support\@google.com</email>
     <report_id>1234567890</report_id>
     <date_range>
-      <begin>1795132800</begin>
-      <end>1795219199</end>
+      <begin>$begin</begin>
+      <end>$end</end>
     </date_range>
   </report_metadata>
   <policy_published>
@@ -243,6 +251,72 @@ subtest 'the rollup uses the names the rows show' => sub {
 	my %owners = map { $_ => 1 } $out =~ /^\t(\S.*?)\s{2,}\d+\s+\d+\.\d%$/mg;
 	ok($owners{'DigitalOcean, LLC'}, 'the owner is named as whois gives it')
 		or diag($out);
+};
+
+# The estate sends from two addresses, and both are ours without being named on
+# the command line: the VPS, and the mail host the AWS image runs on.  A report
+# that names them has to say so, because the OURS column is what separates our
+# own failures from somebody else's forgeries.
+subtest 'the estate addresses are ours without being named' => sub {
+	my $third = File::Spec->catfile($TMP, 'third.xml');
+	spew($third, report_xml({'ip' => '67.205.23.146', 'count' => 1},
+		{'ip' => '34.201.186.177', 'count' => 2}, {'ip' => '192.0.2.1'}));
+
+	my ($status, $out, $err) = run_script($third);
+
+	is($status, 0, 'it exits 0') or diag($err);
+	like($out, qr/^\t67\.205\.23\.146\s+1\s+fail\s+fail\s+quarantine\s+yes\s/m,
+		'the VPS is ours');
+	like($out, qr/^\t34\.201\.186\.177\s+2\s+fail\s+fail\s+quarantine\s+yes\s/m,
+		'and so is the AWS mail host');
+	like($out, qr/^\t192\.0\.2\.1\s+1\s+fail\s+fail\s+quarantine\s+no\s/m,
+		'an address of somebody else stays somebody else');
+	like($out, qr/\b4 messages, 3 from our IPs\b/, 'the count of our messages includes both');
+};
+
+# Silence is the failure that does not look like one: a corpus that stopped
+# growing is a directory that still summarises cleanly, so the newest window is
+# the only evidence the programme has that reports are still being sent.
+subtest 'a corpus that has stopped moving is called out' => sub {
+	local $PERIOD = {'begin' => time() - 6 * 86400, 'end' => time() - 5 * 86400};
+	my $stale = File::Spec->catfile($TMP, 'stale.xml');
+	spew($stale, report_xml({'ip' => '192.0.2.1', 'count' => 2}));
+
+	my ($status, $out, $err) = run_script($stale);
+
+	is($status, 0, 'the reports that were read were still summarised') or diag($err);
+	like($err, qr/newest report period ends .*5 days ago/, 'the age of the newest window is given')
+		or diag($err);
+	like($err, qr/DMARC reporting may have stopped/, 'and it says what that means');
+	like($out, qr/192\.0\.2\.1\s+2/, 'the summary is printed as usual') or diag($out);
+};
+
+subtest 'a corpus that is up to date is not called out' => sub {
+	local $PERIOD = {'begin' => time() - 3600, 'end' => time() - 600};
+	my $fresh = File::Spec->catfile($TMP, 'fresh.xml');
+	spew($fresh, report_xml({'ip' => '192.0.2.1'}));
+
+	my ($status, $out, $err) = run_script($fresh);
+
+	is($status, 0, 'it exits 0') or diag($err);
+	unlike($err, qr/DMARC reporting may have stopped/, 'a current corpus is silent') or diag($err);
+};
+
+subtest '--max-age moves the threshold' => sub {
+	local $PERIOD = {'begin' => time() - 6 * 86400, 'end' => time() - 5 * 86400};
+	my $stale = File::Spec->catfile($TMP, 'stale-age.xml');
+	spew($stale, report_xml({'ip' => '192.0.2.1'}));
+
+	my ($status, $out, $err) = run_script('--max-age=7', $stale);
+
+	is($status, 0, 'it exits 0') or diag($err);
+	unlike($err, qr/DMARC reporting may have stopped/, 'a week of tolerance accepts five days')
+		or diag($err);
+
+	($status, $out, $err) = run_script('--max-age=4', $stale);
+
+	is($status, 0, 'it still exits 0') or diag($err);
+	like($err, qr/\(--max-age=4\)/, 'and four days warns, naming the threshold') or diag($err);
 };
 
 done_testing();

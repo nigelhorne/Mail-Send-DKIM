@@ -1,5 +1,11 @@
 Revision history for Mail::Send::DKIM - Sign mail with DKIM, and summarise DMARC reports
 
+0.004.1
+	[ Enhancements ]
+	- dmarc-summary warns when the newest report period it has seen ended more
+	  than --max-age days ago (3 by default), so that DMARC reporting which has
+	  silently stopped is noticed rather than summarised quietly
+
 0.004.0	Fri Nov 20 11:52:28 AM EST 2026
 	[ Enhancements ]
 	- Added bin/dmarc-summary
