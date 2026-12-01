@@ -20,7 +20,7 @@ https://pjcj.net
 <h1>Branch Coverage</h1>
 <table>
 <tr><td class="h" align="right">File:</td><td align="left">bin/dmarc-check-mail.pl</td></tr>
-<tr><td class="h" align="right">Coverage:</td><td align="left" class="c1">75.0%</td></tr>
+<tr><td class="h" align="right">Coverage:</td><td align="left" class="c1">81.2%</td></tr>
 </table>
 <div><br/></div>
 <table>
@@ -31,33 +31,33 @@ https://pjcj.net
 )</td></tr>
 <tr><td class="h"><a id="L62">62</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless $opt{&#39;to&#39;} and $opt{&#39;from&#39;}</td></tr>
 <tr><td class="h"><a id="L66">66</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if unusable_address($opt{&#39;to&#39;}) or unusable_address($opt{&#39;from&#39;})</td></tr>
-<tr><td class="h"><a id="L75">75</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opt{&#39;plain&#39;}) { }</td></tr>
-<tr><td class="h"><a id="L79">79</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($keyfile)</td></tr>
-<tr><td class="h"><a id="L81">81</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">@candidates ? :</td></tr>
-<tr><td class="h"><a id="L85">85</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless -r $keyfile</td></tr>
-<tr><td class="h"><a id="L90">90</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless eval {
+<tr><td class="h"><a id="L82">82</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opt{&#39;plain&#39;}) { }</td></tr>
+<tr><td class="h"><a id="L86">86</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless ($keyfile)</td></tr>
+<tr><td class="h"><a id="L88">88</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">@candidates ? :</td></tr>
+<tr><td class="h"><a id="L92">92</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless -r $keyfile</td></tr>
+<tr><td class="h"><a id="L97">97</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless eval {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do {
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;require Mail::DKIM::Signer;
 require Mail::Send::DKIM;
 1
 }
 }</td></tr>
-<tr><td class="h"><a id="L125">125</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$opt{&#39;plain&#39;} ? :</td></tr>
-<tr><td class="h"><a id="L127">127</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opt{&#39;save&#39;})</td></tr>
-<tr><td class="h"><a id="L128">128</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">unless open my $fh, &quot;&gt;&quot;, $opt{&#39;save&#39;}</td></tr>
-<tr><td class="h"><a id="L130">130</a></td><td class="c0">0</td><td class="c0">T</td><td class="c0">F</td><td class="s">unless close $fh</td></tr>
-<tr><td class="h"><a id="L134">134</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opt{&#39;dry-run&#39;})</td></tr>
-<tr><td class="h"><a id="L140">140</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless open my $sendmail, &quot;|-&quot;, $opt{&#39;sendmail&#39;}, &quot;-t&quot;, &quot;-f&quot;, $opt{&#39;from&#39;}</td></tr>
-<tr><td class="h"><a id="L143">143</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">unless (close $sendmail)</td></tr>
-<tr><td class="h"><a id="L177">177</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if defined $signed</td></tr>
-<tr><td class="h"><a id="L192">192</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">$ENV{&#39;HOME&#39;} ? :</td></tr>
+<tr><td class="h"><a id="L132">132</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">$opt{&#39;plain&#39;} ? :</td></tr>
+<tr><td class="h"><a id="L134">134</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opt{&#39;save&#39;})</td></tr>
+<tr><td class="h"><a id="L135">135</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless open my $fh, &quot;&gt;&quot;, $opt{&#39;save&#39;}</td></tr>
+<tr><td class="h"><a id="L137">137</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless close $fh</td></tr>
+<tr><td class="h"><a id="L141">141</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if ($opt{&#39;dry-run&#39;})</td></tr>
+<tr><td class="h"><a id="L151">151</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless open my $sendmail, &quot;|-&quot;, $opt{&#39;sendmail&#39;}, &quot;-t&quot;, &quot;-f&quot;, $opt{&#39;from&#39;}</td></tr>
+<tr><td class="h"><a id="L155">155</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless (close $sendmail and $written)</td></tr>
+<tr><td class="h"><a id="L189">189</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if defined $signed</td></tr>
+<tr><td class="h"><a id="L204">204</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">$ENV{&#39;HOME&#39;} ? :</td></tr>
 <tr><td class="h"></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">$ENV{&#39;HOME&#39;} ? :</td></tr>
 <tr><td class="h"></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">$ENV{&#39;HOME&#39;} ? :</td></tr>
-<tr><td class="h"><a id="L197">197</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless -d $dir</td></tr>
-<tr><td class="h"><a id="L199">199</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $name =~ /\.(?:private|key|pem)\z/</td></tr>
-<tr><td class="h"><a id="L212">212</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if $key =~ /\Q$opt{&#39;selector&#39;}\E/ or $key =~ /\Q$opt{&#39;domain&#39;}\E/</td></tr>
-<tr><td class="h"><a id="L224">224</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $address =~ /[\x00-\x20\x7f]/</td></tr>
-<tr><td class="h"><a id="L225">225</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $address =~ /\A-/</td></tr>
+<tr><td class="h"><a id="L209">209</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">unless -d $dir</td></tr>
+<tr><td class="h"><a id="L211">211</a></td><td class="c0">50</td><td class="c0">T</td><td class="c3">F</td><td class="s">unless $name =~ /\.(?:private|key|pem)\z/</td></tr>
+<tr><td class="h"><a id="L224">224</a></td><td class="c0">50</td><td class="c3">T</td><td class="c0">F</td><td class="s">if $key =~ /\Q$opt{&#39;selector&#39;}\E/ or $key =~ /\Q$opt{&#39;domain&#39;}\E/</td></tr>
+<tr><td class="h"><a id="L236">236</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $address =~ /[\x00-\x20\x7f]/</td></tr>
+<tr><td class="h"><a id="L237">237</a></td><td class="c3">100</td><td class="c3">T</td><td class="c3">F</td><td class="s">if $address =~ /\A-/</td></tr>
 </table>
 </body>
 </html>
