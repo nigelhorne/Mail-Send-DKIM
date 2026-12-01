@@ -1,6 +1,6 @@
 Revision history for Mail::Send::DKIM - Sign mail with DKIM, and summarise DMARC reports
 
-0.005.0
+0.005.0	Tue Dec  1 12:46:31 PM EST 2026
 	[ Enhancements that may break backward compatability ]
 	- dmarc-summary no longer has built-in sending addresses: give them in
 	  DMARC_EXPECTED or with --ours
