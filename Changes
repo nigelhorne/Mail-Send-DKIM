@@ -6,6 +6,12 @@ Revision history for Mail::Send::DKIM - Sign mail with DKIM, and summarise DMARC
 	  than --max-age days ago (3 by default), so that DMARC reporting which has
 	  silently stopped is noticed rather than summarised quietly
 
+	[ Bug Fixes ]
+	- send no longer returns a huge number, rather than sendmail's exit status
+	  or 1, when sendmail exits or is killed before the message is written to it
+	- The test of an installed copy no longer loses Mail::DKIM when the same
+	  directory in PERL5LIB also holds an installed Mail::Send::DKIM
+
 0.004.0	Fri Nov 20 11:52:28 AM EST 2026
 	[ Enhancements ]
 	- Added bin/dmarc-summary

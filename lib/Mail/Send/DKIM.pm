@@ -600,6 +600,9 @@ sub send ## no critic (Subroutines::ProhibitBuiltinHomonyms)
 
 	# An empty name would make perl complain about the open itself, not about the program.
 	if(length($self->{'sendmail'}) && open(my $sendmail, '|-', $self->{'sendmail'}, @args)) {
+		# Nothing may be left in the buffer for close() to write: if sendmail
+		# has gone, that write fails and $? becomes -1, not its wait status.
+		$sendmail->autoflush(1);
 		my $written = print {$sendmail} _local($message // '');
 
 		# close() waits for sendmail; its exit status is in $? afterwards.

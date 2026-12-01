@@ -442,6 +442,15 @@ subtest 'an installed copy finds the module under lib/perl5' => sub {
 		File::Spec->catfile($installed_lib, 'DKIM.pm'))
 		or BAIL_OUT("Cannot copy the module into the prefix: $!");
 
+	# Stands for any other copy of the module, so that a script which does not
+	# look under its own prefix cannot pass by finding one of those.
+	my $decoy = File::Spec->catdir($TMP, 'decoy');
+	my $decoy_lib = File::Spec->catdir($decoy, 'Mail', 'Send');
+	make_path($decoy_lib) or BAIL_OUT("Cannot make the decoy: $!");
+	open(my $fh, '>', File::Spec->catfile($decoy_lib, 'DKIM.pm')) or BAIL_OUT("Cannot write the decoy: $!");
+	print $fh "die qq{the installed copy was not found\\n};\n";
+	close($fh) or BAIL_OUT("Cannot write the decoy: $!");
+
 	foreach my $script (qw(mail-dkim dmarc-check-mail.pl)) {
 		my $installed = File::Spec->catfile($bin, $script);
 		copy(File::Spec->catfile($Bin, File::Spec->updir(), 'bin', $script), $installed)
@@ -452,16 +461,11 @@ subtest 'an installed copy finds the module under lib/perl5' => sub {
 		die "fork: $!" unless(defined($pid));
 
 		if(!$pid) {
-			# Keep the dependencies' directories (CI installs Mail::DKIM into
-			# local/lib/perl5), but drop any that could supply the module under
-			# test, so the script has to find it by itself.
-			my @keep = grep { length($_) && !-e File::Spec->catfile($_, 'Mail', 'Send', 'DKIM.pm') }
-				split(/\Q$Config::Config{path_sep}\E/, $ENV{'PERL5LIB'} // '');
-			if(@keep) {
-				$ENV{'PERL5LIB'} = join($Config::Config{path_sep}, @keep);
-			} else {
-				delete($ENV{'PERL5LIB'});
-			}
+			# Every directory in PERL5LIB stays: the one holding an installed
+			# copy of the module may be the one holding Mail::DKIM too.  The
+			# decoy goes ahead of them, and only what the script itself adds
+			# to @INC comes before it.
+			$ENV{'PERL5LIB'} = join($Config::Config{path_sep}, grep { length } $decoy, $ENV{'PERL5LIB'});
 			open(STDOUT, '>', $out) or exit 127;
 			open(STDERR, '>&', \*STDOUT) or exit 127;
 			exec($^X, '-c', $installed) or exit 127;
@@ -469,10 +473,10 @@ subtest 'an installed copy finds the module under lib/perl5' => sub {
 
 		waitpid($pid, 0);
 
-		is($? >> 8, 0, "$script compiles with no PERL5LIB");
+		is($? >> 8, 0, "$script compiles with nothing in PERL5LIB pointing at the prefix");
 		like(slurp($out), qr/syntax OK/, 'and it found the module, rather than failing on @INC')
 			or diag(slurp($out));
-		unlike(slurp($out), qr/Can't locate Mail\/Send\/DKIM/, 'no missing-module error');
+		unlike(slurp($out), qr/the installed copy was not found/, 'no other copy of the module was loaded');
 	}
 };
 

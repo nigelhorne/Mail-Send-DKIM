@@ -483,6 +483,18 @@ scenario 'send: FAIL: sendmail refuses, dies, or is not there' => sub {
 	my $killed = write_file(File::Spec->catfile($killed_dir, 'sendmail'), "#!/bin/sh\nkill -9 \$\$\n", $CONFIG{'MODE_RUNNABLE'});
 	is(new_dkim('sendmail' => $killed)->send("m\n"), 1, 'a sendmail killed by a signal is 1, never 0');
 
+	# Hold the write back until sendmail has gone: left to chance, this only
+	# happens on some machines.
+	my $early_dir = File::Spec->catdir($TMP, 'send-early');
+	mkdir($early_dir);
+	my $early = write_file(File::Spec->catfile($early_dir, 'sendmail'),
+		"#!/bin/sh\nexit $CONFIG{'REFUSED_STATUS'}\n", $CONFIG{'MODE_RUNNABLE'});
+	{
+		my $guard = mock_scoped 'Mail::Send::DKIM::_local' => sub { select(undef, undef, undef, 0.5); return "m\n" };
+		is(new_dkim('sendmail' => $early)->send("m\n"), $CONFIG{'REFUSED_STATUS'}, 'gone before the write: still its own status');
+		is(new_dkim('sendmail' => $killed)->send("m\n"), 1, 'killed before the write: 1');
+	}
+
 	my $absent = File::Spec->catfile($TMP, 'no-such', 'sendmail');
 	is(new_dkim('sendmail' => $absent)->send("m\n"), 1, 'a sendmail that is not there: 1');
 	is($said->[-1][0], 'sendmail_failed', 'with the sendmail_failed message');
