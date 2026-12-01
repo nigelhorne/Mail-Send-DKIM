@@ -6,7 +6,7 @@ Mail::Send::DKIM - sign a message with DKIM and hand it to sendmail
 
 ## Version
 
-0.004.0
+0.004.1
 
 ## Synopsis
 
@@ -85,8 +85,8 @@ part-way through the install.
 ## Environment
 
 **DKIM\_DOMAINS**, **DKIM\_SIGNING\_DOMAIN**, **DKIM\_KEYDIR**, **DKIM\_SELECTOR**,
-**DKIM\_KEYFILE** and **SENDMAIL** are read by **new** when the corresponding option is not given, so
-the command line programs needs no configuration of its own.
+**DKIM\_KEYFILE** and **SENDMAIL** are read by **new** when the corresponding option is not given,
+so the command line programs need no configuration of their own.
 
 ## Programs
 

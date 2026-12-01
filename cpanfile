@@ -2,7 +2,6 @@
 
 requires 'perl', '5.026';
 
-requires 'autodie';
 requires 'Carp';
 requires 'Errno';
 requires 'File::Basename';
@@ -18,10 +17,10 @@ requires 'Mail::Address';
 requires 'Mail::DKIM';
 requires 'Mail::DKIM::Signer';
 requires 'Object::Configure';
+requires 'POSIX';
 requires 'Params::Get';
 requires 'Params::Validate::Strict', '0.43';
 requires 'Pod::Usage';
-requires 'POSIX';
 requires 'Readonly';
 requires 'Scalar::Util';
 requires 'Sub::Private', '0.09';   # the { mode => 'enforce' } import
@@ -29,6 +28,7 @@ requires 'Sub::Protected', '0.03';
 requires 'Sys::Hostname';
 requires 'Sys::Syslog';
 requires 'XML::PP';
+requires 'autodie';
 
 on 'configure' => sub {
 	requires 'ExtUtils::MakeMaker', '6.64';   # Minimum version for TEST_REQUIRES

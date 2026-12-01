@@ -25,7 +25,7 @@ WriteMakefile(
 	'NAME' => 'Mail::Send::DKIM',
 	'VERSION_FROM' => 'lib/Mail/Send/DKIM.pm',
 	'ABSTRACT' => 'Sign mail with DKIM, and summarise DMARC reports',
-	'AUTHOR' => 'Nigel Horne <njh@nigehorne.com>',
+	'AUTHOR' => 'Nigel Horne <njh@nigelhorne.com>',
 	'LICENSE' => 'gpl_2',
 	# Params::Validate::Strict, which Sub::Private and Sub::Protected need too,
 	# will not install on anything older (checked with 5.16.3).

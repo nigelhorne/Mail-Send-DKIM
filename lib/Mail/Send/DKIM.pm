@@ -27,7 +27,7 @@ use Sub::Private { 'mode' => 'enforce' };
 use Sub::Protected;
 use Sys::Syslog ();
 
-use version; our $VERSION = version->declare('0.004.0');
+use version; our $VERSION = version->declare('0.004.1');
 
 # What the signature is made with: the shape receiving sites expect.
 Readonly my $ALGORITHM => 'rsa-sha256';
@@ -100,7 +100,7 @@ Mail::Send::DKIM - sign a message with DKIM and hand it to sendmail
 
 =head1 VERSION
 
-0.004.0
+0.004.1
 
 =head1 SYNOPSIS
 
@@ -175,8 +175,8 @@ part-way through the install.
 =head1 ENVIRONMENT
 
 B<DKIM_DOMAINS>, B<DKIM_SIGNING_DOMAIN>, B<DKIM_KEYDIR>, B<DKIM_SELECTOR>,
-B<DKIM_KEYFILE> and B<SENDMAIL> are read by B<new> when the corresponding option is not given, so
-the command line programs needs no configuration of its own.
+B<DKIM_KEYFILE> and B<SENDMAIL> are read by B<new> when the corresponding option is not given,
+so the command line programs need no configuration of their own.
 
 =head1 PROGRAMS
 
