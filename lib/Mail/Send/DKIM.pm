@@ -16,6 +16,9 @@ use Errno qw(ENOENT);
 use File::Basename qw(basename);
 use Mail::Address;
 use Mail::DKIM::Signer;
+# Mail::DKIM folds the signature header only when this has been loaded.
+use Mail::DKIM::TextWrap;
+use MIME::Base64 qw(decode_base64);
 use Object::Configure;
 use Params::Get;
 use Params::Validate::Strict qw(validate_strict);
@@ -31,7 +34,10 @@ use version; our $VERSION = version->declare('0.004.1');
 
 # What the signature is made with: the shape receiving sites expect.
 Readonly my $ALGORITHM => 'rsa-sha256';
-Readonly my $CANONICALIZATION => 'relaxed';
+# Both halves are named: "relaxed" alone leaves the body "simple" (RFC 6376, 3.5).
+Readonly my $CANONICALIZATION => 'relaxed/relaxed';
+# RFC 8301, 3.2: signers must not use a smaller RSA key.
+Readonly my $MINIMUM_KEY_BITS => 1024;
 
 # Where keys are kept, and what a key file is called.
 Readonly my $KEY_SUFFIX => '.private';
@@ -67,6 +73,8 @@ Readonly my $VALUE_OPTIONS => 'fBboprRVNLXAqFC';
 Readonly my %DEFAULT_MESSAGES => (
 	'key_unreadable' => 'Mail::Send::DKIM: no readable key at %{keyfile}s; sending %{domain}s unsigned',
 	'sign_failed' => 'Mail::Send::DKIM: cannot sign for %{domain}s (%{error}s); sending unsigned',
+	'key_too_small' => 'Mail::Send::DKIM: the key %{keyfile}s has %{bits}d bits, fewer than %{minimum}d; sending %{domain}s unsigned',
+	'from_unsigned' => 'Mail::Send::DKIM: the signature would not cover From: (does the message start with a blank line?); sending %{domain}s unsigned',
 	'sendmail_failed' => 'Mail::Send::DKIM: cannot run %{sendmail}s: %{os_error}s',
 	'keydir_unreadable' => 'Mail::Send::DKIM: cannot read %{keydir}s: %{os_error}s',
 	'keys_ambiguous' => {
@@ -149,8 +157,14 @@ More ways to use it:
 
 Signs a message with DKIM when its C<From:> domain is one this host signs for,
 and hands it to sendmail with whatever arguments sendmail should have.  The
-signed form is C<rsa-sha256> with C<relaxed> canonicalization, which is the
-shape receiving sites expect.
+signed form is C<rsa-sha256> with C<relaxed/relaxed> canonicalization (headers
+and body), which is the shape receiving sites expect.
+
+The signature follows RFC 6376 and RFC 8301.  C<From:> is always signed, and is
+oversigned (named once more than it appears), so that another cannot be added
+without breaking the signature.  The C<l=> tag is never used: the whole body is
+signed.  A key of fewer than 1024 bits is not used; 2048 bits or more is
+recommended.  The signature header is folded.
 
 The signature covers the message in the form DKIM defines, where every line
 ends CRLF.  What is handed to sendmail is the local form instead: LF line
@@ -394,8 +408,9 @@ sub new
 
 Returns the message with a C<DKIM-Signature> header added, or C<undef> when
 there is nothing to do or nothing that can be done: the domain is not one of
-B<domains>, there is no C<From:> header, no key can be found or read, or the
-signer failed.  The reasons are warnings on standard error; the message itself
+B<domains>, there is no C<From:> header, no key can be found or read, the key
+has fewer than 1024 bits, the signature would not cover C<From:>, or the signer
+failed.  The reasons are warnings on standard error; the message itself
 is never altered in the undef case, so the caller sends it unchanged.
 Carriage returns are folded to LF on the way, so what comes back is in the
 local form.
@@ -408,6 +423,9 @@ message as it is.
 
 The key must be a regular file that can be read.  A directory whose name ends
 in F<.private> is not a key, and is reported as one that cannot be read.
+
+A message that starts with a blank line has no headers as far as DKIM is
+concerned, whatever follows, so it is not signed.
 
 =head3 EXAMPLE
 
@@ -436,6 +454,10 @@ The signed message in the local form, or C<undef>.
 	                  unsigned                                  readable: fix the path or the mode.
 	sign_failed       cannot sign for DOMAIN (REASON); ...      Mail::DKIM refused the key or
 	                                                            the message: see REASON.
+	key_too_small     the key FILE has N bits, fewer than 1024  RFC 8301 forbids it: make a
+	                                                            key of 2048 bits and publish it.
+	from_unsigned     the signature would not cover From:       The headers do not start the
+	                                                            message: remove the blank line.
 	keydir_unreadable, keys_ambiguous                           As for selector, below.
 
 Each is a warning, and the return is C<undef>.
@@ -487,7 +509,8 @@ sub _sign_for :Private
 # Purpose:        Make the DKIM signature and put it on the front of the message.
 # Entry criteria: $keyfile is readable; $selector and $domain are not empty.
 # Exit status:    The signed message in the local form, or undef after a warning
-#                 when Mail::DKIM could not sign (a key it cannot load, say).
+#                 when Mail::DKIM could not sign (a key it cannot load, say), the
+#                 From: header was not covered, or the key is too small.
 # Side effects:   May warn.  Nothing is raised: a failure to sign must not
 #                 become a failure to deliver.
 sub _dkim_sign :Private
@@ -503,20 +526,40 @@ sub _dkim_sign :Private
 	my $local = _local($message);
 	(my $wire = $local) =~ s/\n/\r\n/g;
 
-	my $signed = eval {
+	my ($signature, $header, %signed_headers, $bits);
+	my $ok = eval {
 		my $signer = Mail::DKIM::Signer->new(
 			'Algorithm' => $ALGORITHM,
 			'Method' => $CANONICALIZATION,
 			'Domain' => $domain,
 			'Selector' => $selector,
 			'KeyFile' => $keyfile,
+			# Every From: there is, and one more, so that none can be added.
+			# A new hash each time, as the signer changes it.
+			'ExtendedHeaders' => { 'from' => '+' },
 		);
 		$signer->PRINT($wire);
 		$signer->CLOSE();
 
-		$signer->signature->as_string() . "\n" . $local;
+		$signature = $signer->signature();
+		$header = _local($signature->as_string());
+		$signed_headers{$_}++ foreach($signature->headerlist());
+		# An RSA signature is as long as the key it was made with.
+		$bits = 8 * length(decode_base64($signature->data()));
+		1;
 	};
-	$self->_say('sign_failed', { 'domain' => $domain, 'error' => _trim_error($@ || 'unknown error') }) unless(defined($signed));
+
+	my $signed;
+	if(!$ok) {
+		$self->_say('sign_failed', { 'domain' => $domain, 'error' => _trim_error($@ || 'unknown error') });
+	} elsif(($signed_headers{'from'} // 0) < 2) {
+		# The one extra name is there even when no From: header was seen.
+		$self->_say('from_unsigned', { 'domain' => $domain });
+	} elsif($bits < $MINIMUM_KEY_BITS) {
+		$self->_say('key_too_small', { 'keyfile' => $keyfile, 'bits' => $bits, 'minimum' => $MINIMUM_KEY_BITS, 'domain' => $domain });
+	} else {
+		$signed = "$header\n$local";
+	}
 
 	return $signed;
 }
@@ -1370,15 +1413,14 @@ key.
 
 =item * Only the From: domain is looked at
 
-A message is signed when its first C<From:> domain is ours.  A message with two
-C<From:> headers is signed with the first one's domain, and the signature does
-not oversign the header, so a second C<From:> can be added later without
-breaking it.  Refusing such a message would be the safer rule.
+A message is signed when its first C<From:> domain is ours.  A message that
+already has two C<From:> headers is signed, both of them, with the first one's
+domain.  Refusing such a message would be the safer rule.
 
 =item * The key is not checked
 
-That the key file is readable is checked; its mode is not, and nor is whether
-the public half is published in DNS.  A key that is readable by others is not
+That the key file is readable, and that the key is not too small, are checked;
+its mode is not, and nor is whether the public half is published in DNS.  A key that is readable by others is not
 reported.
 
 =item * The whole message is in memory
@@ -1406,7 +1448,7 @@ treated as having none.
 The catalogue is English.  C<count> knows C<zero>, C<one> and C<other>, which is
 not enough for languages with more plural forms; a translation that needs them
 would be better served by L<Locale::Maketext>, which this module does not use
-to avoid a language class for six sentences.  The text of an operating system
+to avoid a language class for a handful of sentences.  The text of an operating system
 error follows the locale of the process that raised it, which this module does
 not control.
 
@@ -1418,7 +1460,7 @@ logged as a recipient.
 
 =item * rsa-sha256 only
 
-There is one signature, C<rsa-sha256> with C<relaxed> canonicalization.  Ed25519
+There is one signature, C<rsa-sha256> with C<relaxed/relaxed> canonicalization.  Ed25519
 and a second signature are not offered.
 
 =item * Windows
@@ -1497,9 +1539,10 @@ else changes.
 	│ signed!  : STRING ∪ {⊥}
 	├─────────────────────────────────────────────────────
 	│ d = fromDomain(message?)
-	│ d ∈ domains ∧ keyUsable(d) ∧ signerSucceeds(d) ⇒
-	│     signed! = signature(d, crlf(message?)) ⁀ "\n" ⁀ local(message?)
-	│ ¬(d ∈ domains ∧ keyUsable(d) ∧ signerSucceeds(d)) ⇒ signed! = ⊥
+	│ good = d ∈ domains ∧ keyUsable(d) ∧ signerSucceeds(d)
+	│        ∧ keyBits(d) ≥ 1024 ∧ fromCovered(message?)
+	│ good ⇒ signed! = signature(d, crlf(message?)) ⁀ "\n" ⁀ local(message?)
+	│ ¬good ⇒ signed! = ⊥
 	└─────────────────────────────────────────────────────
 
 =head2 send
@@ -1625,9 +1668,10 @@ Each change, what causes it and what happens:
 	RECEIVED    sign(); From: domain not in the     UNSIGNED    Returns undef.  No warning.
 	            domains, or there is no From:
 	RECEIVED    sign(); no key, key not readable,   UNSIGNED    Returns undef.  One warning on
-	            several keys and no selector, or                standard error (key_unreadable,
-	            the signer fails                                keydir_unreadable, keys_ambiguous
-	                                                            or sign_failed).
+		            several keys and no selector,                   standard error (key_unreadable,
+		            key under 1024 bits, From: not                  keydir_unreadable, keys_ambiguous,
+		            covered, or the signer fails                    key_too_small, from_unsigned or
+		                                                            sign_failed).
 	RECEIVED    sign(); the key works               SIGNED      Returns the message with a
 	                                                            DKIM-Signature header first, in
 	                                                            the local (LF) form.

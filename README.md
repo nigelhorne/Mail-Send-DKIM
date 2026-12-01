@@ -59,8 +59,14 @@ More ways to use it:
 
 Signs a message with DKIM when its `From:` domain is one this host signs for,
 and hands it to sendmail with whatever arguments sendmail should have.  The
-signed form is `rsa-sha256` with `relaxed` canonicalization, which is the
-shape receiving sites expect.
+signed form is `rsa-sha256` with `relaxed/relaxed` canonicalization (headers
+and body), which is the shape receiving sites expect.
+
+The signature follows RFC 6376 and RFC 8301.  `From:` is always signed, and is
+oversigned (named once more than it appears), so that another cannot be added
+without breaking the signature.  The `l=` tag is never used: the whole body is
+signed.  A key of fewer than 1024 bits is not used; 2048 bits or more is
+recommended.  The signature header is folded.
 
 The signature covers the message in the form DKIM defines, where every line
 ends CRLF.  What is handed to sendmail is the local form instead: LF line
@@ -272,8 +278,9 @@ An option of the wrong type is refused with the message of
 
 Returns the message with a `DKIM-Signature` header added, or `undef` when
 there is nothing to do or nothing that can be done: the domain is not one of
-**domains**, there is no `From:` header, no key can be found or read, or the
-signer failed.  The reasons are warnings on standard error; the message itself
+**domains**, there is no `From:` header, no key can be found or read, the key
+has fewer than 1024 bits, the signature would not cover `From:`, or the signer
+failed.  The reasons are warnings on standard error; the message itself
 is never altered in the undef case, so the caller sends it unchanged.
 Carriage returns are folded to LF on the way, so what comes back is in the
 local form.
@@ -286,6 +293,9 @@ message as it is.
 
 The key must be a regular file that can be read.  A directory whose name ends
 in `.private` is not a key, and is reported as one that cannot be read.
+
+A message that starts with a blank line has no headers as far as DKIM is
+concerned, whatever follows, so it is not signed.
 
 #### Example
 
@@ -321,6 +331,10 @@ The signed message in the local form, or `undef`.
                       unsigned                                  readable: fix the path or the mode.
     sign_failed       cannot sign for DOMAIN (REASON); ...      Mail::DKIM refused the key or
                                                                 the message: see REASON.
+    key_too_small     the key FILE has N bits, fewer than 1024  RFC 8301 forbids it: make a
+                                                                key of 2048 bits and publish it.
+    from_unsigned     the signature would not cover From:       The headers do not start the
+                                                                message: remove the blank line.
     keydir_unreadable, keys_ambiguous                           As for selector, below.
 ```
 
@@ -778,15 +792,14 @@ than found.
 
 - Only the From: domain is looked at
 
-    A message is signed when its first `From:` domain is ours.  A message with two
-    `From:` headers is signed with the first one's domain, and the signature does
-    not oversign the header, so a second `From:` can be added later without
-    breaking it.  Refusing such a message would be the safer rule.
+    A message is signed when its first `From:` domain is ours.  A message that
+    already has two `From:` headers is signed, both of them, with the first one's
+    domain.  Refusing such a message would be the safer rule.
 
 - The key is not checked
 
-    That the key file is readable is checked; its mode is not, and nor is whether
-    the public half is published in DNS.  A key that is readable by others is not
+    That the key file is readable, and that the key is not too small, are checked;
+    its mode is not, and nor is whether the public half is published in DNS.  A key that is readable by others is not
     reported.
 
 - The whole message is in memory
@@ -814,7 +827,7 @@ than found.
     The catalogue is English.  `count` knows `zero`, `one` and `other`, which is
     not enough for languages with more plural forms; a translation that needs them
     would be better served by [Locale::Maketext](https://metacpan.org/pod/Locale%3A%3AMaketext), which this module does not use
-    to avoid a language class for six sentences.  The text of an operating system
+    to avoid a language class for a handful of sentences.  The text of an operating system
     error follows the locale of the process that raised it, which this module does
     not control.
 
@@ -826,7 +839,7 @@ than found.
 
 - rsa-sha256 only
 
-    There is one signature, `rsa-sha256` with `relaxed` canonicalization.  Ed25519
+    There is one signature, `rsa-sha256` with `relaxed/relaxed` canonicalization.  Ed25519
     and a second signature are not offered.
 
 - Windows
@@ -903,9 +916,10 @@ else changes.
     │ signed!  : STRING ∪ {⊥}
     ├─────────────────────────────────────────────────────
     │ d = fromDomain(message?)
-    │ d ∈ domains ∧ keyUsable(d) ∧ signerSucceeds(d) ⇒
-    │     signed! = signature(d, crlf(message?)) ⁀ "\n" ⁀ local(message?)
-    │ ¬(d ∈ domains ∧ keyUsable(d) ∧ signerSucceeds(d)) ⇒ signed! = ⊥
+    │ good = d ∈ domains ∧ keyUsable(d) ∧ signerSucceeds(d)
+    │        ∧ keyBits(d) ≥ 1024 ∧ fromCovered(message?)
+    │ good ⇒ signed! = signature(d, crlf(message?)) ⁀ "\n" ⁀ local(message?)
+    │ ¬good ⇒ signed! = ⊥
     └─────────────────────────────────────────────────────
 ```
 
@@ -1045,9 +1059,10 @@ Each change, what causes it and what happens:
     RECEIVED    sign(); From: domain not in the     UNSIGNED    Returns undef.  No warning.
                 domains, or there is no From:
     RECEIVED    sign(); no key, key not readable,   UNSIGNED    Returns undef.  One warning on
-                several keys and no selector, or                standard error (key_unreadable,
-                the signer fails                                keydir_unreadable, keys_ambiguous
-                                                                or sign_failed).
+                        several keys and no selector,                   standard error (key_unreadable,
+                        key under 1024 bits, From: not                  keydir_unreadable, keys_ambiguous,
+                        covered, or the signer fails                    key_too_small, from_unsigned or
+                                                                        sign_failed).
     RECEIVED    sign(); the key works               SIGNED      Returns the message with a
                                                                 DKIM-Signature header first, in
                                                                 the local (LF) form.

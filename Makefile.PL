@@ -57,6 +57,8 @@ WriteMakefile(
 		'Mail::Address' => 0,
 		'Mail::DKIM' => 0,
 		'Mail::DKIM::Signer' => 0,
+		'Mail::DKIM::TextWrap' => 0,
+		'MIME::Base64' => 0,
 		'Object::Configure' => 0,
 		'Params::Get' => 0,
 		'Params::Validate::Strict' => '0.43',

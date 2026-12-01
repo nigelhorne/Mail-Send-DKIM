@@ -58,9 +58,10 @@ my $DEVNULL = File::Spec->devnull;
 
 sub gen_key
 {
-	my $path = shift;
+	my ($path, $bits) = @_;
+	$bits //= 2048;
 
-	return system(qq{"$openssl" genrsa -out "$path" 2048 2>"$DEVNULL"}) == 0;
+	return system(qq{"$openssl" genrsa -out "$path" $bits 2>"$DEVNULL"}) == 0;
 }
 
 my $KEY = File::Spec->catfile($KEYS, 'selector1.private');
@@ -216,13 +217,55 @@ subtest 'a message from a domain we sign for is signed, and the signature verifi
 	unlike($signed, qr/\r/, 'and no carriage return is handed to sendmail');
 };
 
+subtest 'the signature is relaxed/relaxed, covers the whole body and is folded' => sub {
+	my $signed = signer(domains => ['example.org'])->sign(message('from' => 'a@example.org'));
+	my ($header) = $signed =~ /\A(DKIM-Signature:.*?\n)(?![ \t])/s;
+
+	like($header, qr{\sc=relaxed/relaxed;}, 'both halves are relaxed');
+	unlike($header, qr/[;\s]l=/, 'no l= tag');
+	unlike($header, qr/\r/, 'no carriage return');
+	cmp_ok(scalar(split(/\n/, $header)), '>', 1, 'it is folded');
+	is(scalar(grep { length($_) > 998 } split(/\n/, $signed)), 0, 'no line is over the limit');
+
+	(my $respaced = $signed) =~ s/Body line one\./Body  line one. /;
+	is(verify_signature($respaced), 'pass', 'changed spacing in the body is allowed');
+	is(verify_signature("${signed}more\n"), 'fail', 'appended text is not');
+};
+
+subtest 'From: is oversigned' => sub {
+	my $signed = signer(domains => ['example.org'])->sign(message('from' => 'a@example.org'));
+	is(verify_signature($signed), 'pass', 'it verifies as signed');
+
+	foreach my $where (qr/^From: /m, qr/^To: /m) {
+		(my $forged = $signed) =~ s/($where)/From: b\@example.com\n$1/;
+		is(verify_signature($forged), 'fail', 'an added From: breaks the signature');
+	}
+};
+
+subtest 'a message that starts with a blank line is not signed' => sub {
+	foreach my $start ("\n", "\r\n") {
+		my ($result, $warnings) = quietly(sub { signer(domains => ['example.org'])->sign($start . message('from' => 'a@example.org')) });
+		is($result->[0], undef, 'undef');
+		like($warnings, qr/would not cover From:/, 'and a warning');
+	}
+};
+
+subtest 'a key under 1024 bits is not used' => sub {
+	my $small = File::Spec->catfile($TMP, 'small.private');
+	gen_key($small, 768) or plan(skip_all => 'this openssl will not make a 768 bit key');
+
+	my ($result, $warnings) = quietly(sub { signer(domains => ['example.org'], keyfile => $small)->sign(message('from' => 'a@example.org')) });
+	is($result->[0], undef, 'undef');
+	like($warnings, qr/has 768 bits, fewer than 1024/, 'and a warning that says why');
+};
+
 subtest 'signing_domain replaces the From: domain in the signature' => sub {
 	my $signer = signer(domains => ['example.org'], signing_domain => 'Mail.Example.NET');
 	my $signed = $signer->sign(message(from => 'alerts@example.org'));
 
 	ok(defined($signed), 'a message from a domain in domains is still signed');
-	like($signed, qr/d=mail\.example\.net/, 'the signature is for the signing domain, in lower case');
-	unlike($signed, qr/d=example\.org/, 'and not for the From: domain');
+	like($signed, qr/d=\s*mail\.example\.net/, 'the signature is for the signing domain, in lower case');
+	unlike($signed, qr/d=\s*example\.org/, 'and not for the From: domain');
 
 	my $other = signer(domains => ['example.org'], signing_domain => 'mail.example.net');
 	is($other->sign(message(from => 'alerts@example.com')), undef, 'domains still decides which messages are signed');
@@ -231,7 +274,7 @@ subtest 'signing_domain replaces the From: domain in the signature' => sub {
 subtest 'signing_domain comes from the environment when the caller gives none' => sub {
 	local $ENV{'DKIM_SIGNING_DOMAIN'} = 'mail.example.net';
 	my $signed = signer(domains => ['example.org'])->sign(message(from => 'alerts@example.org'));
-	like($signed, qr/d=mail\.example\.net/, 'DKIM_SIGNING_DOMAIN is used');
+	like($signed, qr/d=\s*mail\.example\.net/, 'DKIM_SIGNING_DOMAIN is used');
 
 	local $ENV{'DKIM_SIGNING_DOMAIN'} = ' ';
 	$signed = signer(domains => ['example.org'])->sign(message(from => 'alerts@example.org'));

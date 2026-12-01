@@ -15,7 +15,9 @@ requires 'IO::Uncompress::Unzip';
 requires 'IPC::System::Simple';   # autodie's :system
 requires 'Mail::Address';
 requires 'Mail::DKIM';
+requires 'MIME::Base64';
 requires 'Mail::DKIM::Signer';
+requires 'Mail::DKIM::TextWrap';
 requires 'Object::Configure';
 requires 'POSIX';
 requires 'Params::Get';

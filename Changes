@@ -6,7 +6,16 @@ Revision history for Mail::Send::DKIM - Sign mail with DKIM, and summarise DMARC
 	  than --max-age days ago (3 by default), so that DMARC reporting which has
 	  silently stopped is noticed rather than summarised quietly
 
+	[ Security ]
+	- sign refuses keys of fewer than 1024 bits (RFC 8301)
+	- From: is oversigned, so that another cannot be added to a signed message
+	- sign returns undef, rather than a signature that does not cover From:,
+	  for a message that starts with a blank line
+
 	[ Bug Fixes ]
+	- The body is now signed with relaxed canonicalization, as documented,
+	  instead of simple
+	- The signature header is folded, instead of being one very long line
 	- send no longer returns a huge number, rather than sendmail's exit status
 	  or 1, when sendmail exits or is killed before the message is written to it
 	- The test of an installed copy no longer loses Mail::DKIM when the same
