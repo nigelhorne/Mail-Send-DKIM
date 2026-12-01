@@ -30,7 +30,7 @@ use Sub::Private { 'mode' => 'enforce' };
 use Sub::Protected;
 use Sys::Syslog ();
 
-use version; our $VERSION = version->declare('0.004.1');
+use version; our $VERSION = version->declare('0.005.0');
 
 # What the signature is made with: the shape receiving sites expect.
 Readonly my $ALGORITHM => 'rsa-sha256';
@@ -46,6 +46,8 @@ Readonly my $DEFAULT_KEYDIR_NAME => 'dkim';
 Readonly my $DEFAULT_SENDMAIL => '/usr/sbin/sendmail';
 Readonly my $DOMAIN_SEPARATOR => qr/[\s,]+/;
 Readonly my $DOMAIN_SYNTAX => qr/\A[A-Za-z0-9.-]+\z/;
+# Both go into the signature header, and the selector names a key file too.
+Readonly my $SELECTOR_SYNTAX => qr/\A[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\z/;
 
 # The exit statuses of send(): sendmail's own, or ours when it never ran.
 Readonly my $EXIT_ACCEPTED => 0;
@@ -74,6 +76,7 @@ Readonly my %DEFAULT_MESSAGES => (
 	'key_unreadable' => 'Mail::Send::DKIM: no readable key at %{keyfile}s; sending %{domain}s unsigned',
 	'sign_failed' => 'Mail::Send::DKIM: cannot sign for %{domain}s (%{error}s); sending unsigned',
 	'key_too_small' => 'Mail::Send::DKIM: the key %{keyfile}s has %{bits}d bits, fewer than %{minimum}d; sending %{domain}s unsigned',
+	'bad_name' => 'Mail::Send::DKIM: cannot sign with the selector "%{selector}s" and the domain "%{signing}s"; sending %{domain}s unsigned',
 	'from_unsigned' => 'Mail::Send::DKIM: the signature would not cover From: (does the message start with a blank line?); sending %{domain}s unsigned',
 	'sendmail_failed' => 'Mail::Send::DKIM: cannot run %{sendmail}s: %{os_error}s',
 	'keydir_unreadable' => 'Mail::Send::DKIM: cannot read %{keydir}s: %{os_error}s',
@@ -108,7 +111,7 @@ Mail::Send::DKIM - sign a message with DKIM and hand it to sendmail
 
 =head1 VERSION
 
-0.004.1
+0.005.0
 
 =head1 SYNOPSIS
 
@@ -160,7 +163,8 @@ and hands it to sendmail with whatever arguments sendmail should have.  The
 signed form is C<rsa-sha256> with C<relaxed/relaxed> canonicalization (headers
 and body), which is the shape receiving sites expect.
 
-The signature follows RFC 6376 and RFC 8301.  C<From:> is always signed, and is
+The signature follows RFC 6376 and
+L<RFC 8301|https://www.rfc-editor.org/rfc/rfc8301>.  C<From:> is always signed, and is
 oversigned (named once more than it appears), so that another cannot be added
 without breaking the signature.  The C<l=> tag is never used: the whole body is
 signed.  A key of fewer than 1024 bits is not used; 2048 bits or more is
@@ -192,6 +196,14 @@ B<DKIM_DOMAINS>, B<DKIM_SIGNING_DOMAIN>, B<DKIM_KEYDIR>, B<DKIM_SELECTOR>,
 B<DKIM_KEYFILE> and B<SENDMAIL> are read by B<new> when the corresponding option is not given,
 so the command line programs need no configuration of their own.
 
+B<new> also reads its options through L<Object::Configure>, so that how a
+program is configured is kept apart from its code.  An entry in a configuration
+file, or an environment variable named after the class and the option, such as
+C<Mail__Send__DKIM__selector> or C<Mail__Send__DKIM__sendmail>, B<overrides>
+the option given to B<new>.  The order, strongest first, is: what
+L<Object::Configure> supplies; the option given to B<new>; the C<DKIM_*> or
+C<SENDMAIL> variable; the built-in default.
+
 =head1 PROGRAMS
 
 The distribution is named after this module and installs five programs with
@@ -222,7 +234,7 @@ when anything needs looking at.  Its page has the options.
 
 The shorter reading of the same reports: a line per source address with its
 DKIM and SPF verdicts, the disposition applied, whether the address is one of
-ours and who owns it, over every report in F<~/Downloads>, plain or gzipped.
+ours and who owns it, over every report in F<~/Downloads>, plain, gzipped or zipped.
 Where B<dmarc-report.pl> decides whether anything needs acting on and says so
 in its exit status, this one is for reading.
 
@@ -249,6 +261,10 @@ mail it signs, and the weekly one sends its own report through it.
 =head1 METHODS
 
 =head2 B<new> %options
+
+A setting from a L<Object::Configure> configuration file or variable overrides
+the option given here; see L</ENVIRONMENT>.  The defaults below apply when
+neither supplies the option.
 
 =over 4
 
@@ -365,7 +381,7 @@ L<Params::Validate::Strict>, which names the option.  Nothing else is said.
 =head3 PSEUDOCODE
 
 	options = get_params(args)
-	options = Object::Configure(options)       # config files, environment
+	options = Object::Configure(options)       # config files, environment: these win
 	options = validate(options, NEW_SCHEMA)    # croak on a wrong type
 	home    = options.home or $HOME or passwd entry or "."
 	domains = split(options.domains or $DKIM_DOMAINS), lower-cased, as a set
@@ -381,6 +397,8 @@ sub new
 	# Handle hash or hashref arguments
 	my $params = Params::Get::get_params(undef, \@_) // {};
 
+	# Configuration files and the environment override what the code passes, so
+	# that a site can be configured without editing its programs.
 	$params = Object::Configure::configure($class, $params);
 	$params = validate_strict(
 		'schema' => \%NEW_SCHEMA,
@@ -421,6 +439,10 @@ Signs the message when, and only when, a key for its C<From:> domain can be
 found and used.  Nothing is raised for a failure to sign: the caller sends the
 message as it is.
 
+The selector must be letters, digits, hyphens and underscores, in one or more
+parts separated by dots, and the domain that goes in the signature must be
+letters, digits, hyphens and dots.  Otherwise nothing is signed.
+
 The key must be a regular file that can be read.  A directory whose name ends
 in F<.private> is not a key, and is reported as one that cannot be read.
 
@@ -456,6 +478,8 @@ The signed message in the local form, or C<undef>.
 	                                                            the message: see REASON.
 	key_too_small     the key FILE has N bits, fewer than 1024  RFC 8301 forbids it: make a
 	                                                            key of 2048 bits and publish it.
+	bad_name          cannot sign with the selector S and the   Correct the selector or the
+	                  domain D                                  signing_domain.
 	from_unsigned     the signature would not cover From:       The headers do not start the
 	                                                            message: remove the blank line.
 	keydir_unreadable, keys_ambiguous                           As for selector, below.
@@ -497,7 +521,12 @@ sub _sign_for :Private
 
 		# A directory is readable too, but it is not a key.
 		if(-f $keyfile && -r $keyfile) {
-			$signed = $self->_dkim_sign($self->{'signing_domain'} // $domain, $selector, $keyfile, $message);
+			my $signing = $self->{'signing_domain'} // $domain;
+			if(($signing =~ $DOMAIN_SYNTAX) && ($selector =~ $SELECTOR_SYNTAX)) {
+				$signed = $self->_dkim_sign($signing, $selector, $keyfile, $message);
+			} else {
+				$self->_say('bad_name', { 'selector' => $selector, 'signing' => $signing, 'domain' => $domain });
+			}
 		} else {
 			$self->_say('key_unreadable', { 'keyfile' => $keyfile, 'domain' => $domain });
 		}
@@ -568,8 +597,10 @@ sub _dkim_sign :Private
 
 Pipes the message to B<sendmail> with the arguments given - C<-t>, C<-f> and
 the rest are sendmail's own - and returns C<0> when sendmail accepted the
-message, sendmail's exit status when it did not, and C<1> when sendmail cannot
-be run at all.  The message is normalised to LF first, so nothing that arrived
+message, and sendmail's exit status when it did not.  It returns C<1> when
+sendmail cannot be run at all, when it is killed by a signal, and when it
+exits C<0> without the whole message having been written to it.  An undefined
+message is sent as an empty one.  The message is normalised to LF first, so nothing that arrived
 with CRLF - signed or passed through unsigned - carries a carriage return to
 the MTA.
 
@@ -878,7 +909,8 @@ sub _addresses :Private
 
 The domain of the address in the first C<From:> header, in lower case, or
 C<undef> when there is no such header.  Folded headers and display names are
-understood.
+understood.  A line with white space between the name and the colon, such as
+C<From :>, is not taken for a C<From:> header, so such a message is not signed.
 
 =head3 PURPOSE
 
@@ -1514,7 +1546,9 @@ is an output.  The few symbols used mean this:
 
 The new object holds the set of domains (in lower case), the key directory,
 the optional selector and key file, the sendmail program and the messages.
-Each comes from the option, else the environment, else a default.
+Each comes from Object::Configure, else the option, else the environment, else a
+default.  Below, C<opts?> means the options given, with what Object::Configure
+supplies laid over them.
 
 	┌─ New ───────────────────────────────────────────────
 	│ opts? : STRING ⇸ VALUE
@@ -1539,7 +1573,7 @@ else changes.
 	│ signed!  : STRING ∪ {⊥}
 	├─────────────────────────────────────────────────────
 	│ d = fromDomain(message?)
-	│ good = d ∈ domains ∧ keyUsable(d) ∧ signerSucceeds(d)
+	│ good = d ∈ domains ∧ keyUsable(d) ∧ namesValid(d) ∧ signerSucceeds(d)
 	│        ∧ keyBits(d) ≥ 1024 ∧ fromCovered(message?)
 	│ good ⇒ signed! = signature(d, crlf(message?)) ⁀ "\n" ⁀ local(message?)
 	│ ¬good ⇒ signed! = ⊥
@@ -1670,8 +1704,9 @@ Each change, what causes it and what happens:
 	RECEIVED    sign(); no key, key not readable,   UNSIGNED    Returns undef.  One warning on
 		            several keys and no selector,                   standard error (key_unreadable,
 		            key under 1024 bits, From: not                  keydir_unreadable, keys_ambiguous,
-		            covered, or the signer fails                    key_too_small, from_unsigned or
-		                                                            sign_failed).
+		            covered, a selector or domain                   key_too_small, from_unsigned,
+		            that is not valid, or the                       bad_name or sign_failed).
+		            signer fails
 	RECEIVED    sign(); the key works               SIGNED      Returns the message with a
 	                                                            DKIM-Signature header first, in
 	                                                            the local (LF) form.

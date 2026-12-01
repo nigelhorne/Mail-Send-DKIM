@@ -15,6 +15,8 @@ use File::Basename qw(dirname);
 use File::Path qw(make_path);
 use File::Spec;
 use File::Temp qw(tempdir);
+use IO::Compress::Gzip qw(gzip $GzipError);
+use IO::Compress::Zip qw(zip $ZipError);
 
 # The stub is a shell script, and so is the timeout that runs it.
 plan skip_all => 'whois is stubbed with shell scripts on PATH' if($^O eq 'MSWin32');
@@ -24,6 +26,10 @@ plan skip_all => "Cannot find $SCRIPT" unless(-r $SCRIPT);
 
 my $TMP = tempdir(CLEANUP => 1);
 my $STUBS = File::Spec->catdir($TMP, 'bin');
+my $FAKE_HOME = File::Spec->catdir($TMP, 'home');
+my $LOOKUPS = File::Spec->catfile($TMP, 'lookups.log');
+# DMARC_EXPECTED for the runs that follow.
+our $OURS = '';
 
 # The window every report covers.  The staleness check reads the newest one it
 # has seen, so the tests that are not about it use a window that has just
@@ -80,11 +86,11 @@ sub report_xml
       </policy_evaluated>
     </row>
     <identifiers>
-      <header_from>bandsman.co.uk</header_from>
+      <header_from>example.org</header_from>
     </identifiers>
     <auth_results>
       <spf>
-        <domain>bandsman.co.uk</domain>
+        <domain>example.org</domain>
         <result>softfail</result>
       </spf>
     </auth_results>
@@ -97,8 +103,8 @@ RECORD
 <feedback>
   <version>1.0</version>
   <report_metadata>
-    <org_name>google.com</org_name>
-    <email>noreply-dmarc-support\@google.com</email>
+    <org_name>reporter.example</org_name>
+    <email>noreply\@reporter.example</email>
     <report_id>1234567890</report_id>
     <date_range>
       <begin>$begin</begin>
@@ -106,7 +112,7 @@ RECORD
     </date_range>
   </report_metadata>
   <policy_published>
-    <domain>bandsman.co.uk</domain>
+    <domain>example.org</domain>
     <adkim>r</adkim>
     <aspf>r</aspf>
     <p>quarantine</p>
@@ -127,8 +133,9 @@ sub stub_whois
 {
 	make_path($STUBS);
 
-	spew(File::Spec->catfile($STUBS, 'whois'), <<'WHOIS', oct(755));
+	spew(File::Spec->catfile($STUBS, 'whois'), <<'WHOIS' . "echo \"\$1\" >> '$LOOKUPS'\n" . <<'ANSWERS', oct(755));
 #!/bin/sh
+WHOIS
 case "$1" in
 	192.0.2.1)
 		echo 'OrgName:   DigitalOcean, LLC'
@@ -144,7 +151,7 @@ case "$1" in
 		echo 'NetName:   NOTHING-1'
 		;;
 esac
-WHOIS
+ANSWERS
 
 	# The lookup is wrapped in timeout, which macOS does not install, so the
 	# stub stands in for it and the programme still runs whatever is on PATH.
@@ -167,6 +174,11 @@ sub run_script
 	my $err = File::Spec->catfile($TMP, 'stderr.txt');
 
 	local $ENV{'PATH'} = join(':', $STUBS, $ENV{'PATH'} // '');
+	# Nothing of the developer's own: no reports, archive or addresses.
+	local $ENV{'HOME'} = $FAKE_HOME;
+	local $ENV{'DMARC_EXPECTED'} = $OURS;
+	local $ENV{'DMARC_ARCHIVE_DIR'};
+	delete($ENV{'DMARC_ARCHIVE_DIR'});
 
 	my $pid = fork();
 	die "fork: $!" unless(defined($pid));
@@ -253,25 +265,25 @@ subtest 'the rollup uses the names the rows show' => sub {
 		or diag($out);
 };
 
-# The estate sends from two addresses, and both are ours without being named on
-# the command line: the VPS, and the mail host the AWS image runs on.  A report
-# that names them has to say so, because the OURS column is what separates our
-# own failures from somebody else's forgeries.
-subtest 'the estate addresses are ours without being named' => sub {
+# The OURS column is what separates our own failures from somebody else's
+# forgeries, and which addresses are ours is for the caller to say.
+subtest 'our addresses come from DMARC_EXPECTED and --ours' => sub {
 	my $third = File::Spec->catfile($TMP, 'third.xml');
-	spew($third, report_xml({'ip' => '67.205.23.146', 'count' => 1},
-		{'ip' => '34.201.186.177', 'count' => 2}, {'ip' => '192.0.2.1'}));
+	spew($third, report_xml({'ip' => '198.51.100.1', 'count' => 1},
+		{'ip' => '198.51.100.2', 'count' => 2}, {'ip' => '192.0.2.1'}));
 
-	my ($status, $out, $err) = run_script($third);
+	local $OURS = '198.51.100.1';
+	my ($status, $out, $err) = run_script('--ours=198.51.100.2', $third);
 
 	is($status, 0, 'it exits 0') or diag($err);
-	like($out, qr/^\t67\.205\.23\.146\s+1\s+fail\s+fail\s+quarantine\s+yes\s/m,
-		'the VPS is ours');
-	like($out, qr/^\t34\.201\.186\.177\s+2\s+fail\s+fail\s+quarantine\s+yes\s/m,
-		'and so is the AWS mail host');
-	like($out, qr/^\t192\.0\.2\.1\s+1\s+fail\s+fail\s+quarantine\s+no\s/m,
-		'an address of somebody else stays somebody else');
+	like($out, qr/^\t198\.51\.100\.1\s+1\s+fail\s+fail\s+quarantine\s+yes\s/m, 'one from the environment');
+	like($out, qr/^\t198\.51\.100\.2\s+2\s+fail\s+fail\s+quarantine\s+yes\s/m, 'one from the option');
+	like($out, qr/^\t192\.0\.2\.1\s+1\s+fail\s+fail\s+quarantine\s+no\s/m, 'and nobody else');
 	like($out, qr/\b4 messages, 3 from our IPs\b/, 'the count of our messages includes both');
+
+	local $OURS = '';
+	($status, $out) = run_script($third);
+	like($out, qr/\b4 messages, 0 from our IPs\b/, 'no address is ours unless somebody says so');
 };
 
 # Silence is the failure that does not look like one: a corpus that stopped
@@ -317,6 +329,83 @@ subtest '--max-age moves the threshold' => sub {
 
 	is($status, 0, 'it still exits 0') or diag($err);
 	like($err, qr/\(--max-age=4\)/, 'and four days warns, naming the threshold') or diag($err);
+};
+
+subtest '--no-whois asks whois nothing' => sub {
+	unlink($LOOKUPS);
+	run_script($first);
+	ok(-e $LOOKUPS, 'whois is asked by default');
+
+	unlink($LOOKUPS);
+	my ($status, $out, $err) = run_script('--no-whois', $first);
+	is($status, 0, 'it exits 0') or diag($err);
+	ok(!-e $LOOKUPS, 'and not at all with --no-whois');
+};
+
+subtest 'gzipped and zipped reports are read, oversized ones are not' => sub {
+	my $plain = File::Spec->catfile($TMP, 'to-pack.xml');
+	spew($plain, report_xml({'ip' => '192.0.2.1', 'count' => 7}));
+
+	my $gz = File::Spec->catfile($TMP, 'packed.xml.gz');
+	gzip($plain => $gz) or die "gzip: $GzipError";
+	my $zip = File::Spec->catfile($TMP, 'packed.zip');
+	zip($plain => $zip, 'Name' => 'report.xml') or die "zip: $ZipError";
+
+	foreach my $file ($gz, $zip) {
+		my ($status, $out, $err) = run_script($file);
+		like($out, qr/192\.0\.2\.1\s+7/, "$file is read") or diag($err);
+	}
+
+	my $huge = File::Spec->catfile($TMP, 'huge.xml');
+	spew($huge, '<feedback>');
+	truncate($huge, 11 * 1024 * 1024) or die "truncate: $!";
+	my $bomb = File::Spec->catfile($TMP, 'bomb.xml.gz');
+	my $big = '<feedback>' . (' ' x (21 * 1024 * 1024));
+	gzip(\$big => $bomb) or die "gzip: $GzipError";
+
+	my (undef, undef, $err) = run_script($huge, $bomb);
+	like($err, qr/Skipping \Q$huge\E: too large/, 'a file too large to be a report');
+	like($err, qr/Skipping \Q$bomb\E: expands too far/, 'and one that expands too far');
+};
+
+subtest 'control characters in a report do not reach the output' => sub {
+	my $odd = File::Spec->catfile($TMP, 'odd.xml');
+	(my $xml = report_xml({'ip' => '192.0.2.1'})) =~ s/reporter\.example</rep\x1b[2Jorter</;
+	spew($odd, $xml);
+
+	my ($status, $out) = run_script($odd);
+	is($status, 0, 'it exits 0');
+	unlike($out, qr/\x1b/, 'no escape character is printed');
+	like($out, qr/rep \[2Jorter/, 'it is a space');
+};
+
+subtest 'a run over the default places looks in the archive before warning' => sub {
+	my $downloads = File::Spec->catdir($FAKE_HOME, 'Downloads');
+	my $archive = File::Spec->catdir($FAKE_HOME, 'dmarc-archive');
+	make_path($downloads, $archive);
+	local $PERIOD = {'begin' => time() - 6 * 86400, 'end' => time() - 5 * 86400};
+	spew(File::Spec->catfile($archive, 'old.xml'), report_xml({'ip' => '192.0.2.1'}));
+
+	my ($status, undef, $err) = run_script();
+	is($status, 2, 'there is nothing to summarise');
+	like($err, qr/DMARC reporting may have stopped/, 'and the archive shows reporting has stopped');
+
+	{
+		local $PERIOD = {'begin' => time() - 3600, 'end' => time()};
+		spew(File::Spec->catfile($archive, 'new.xml'), report_xml({'ip' => '192.0.2.1'}));
+	}
+	(undef, undef, $err) = run_script();
+	unlike($err, qr/may have stopped/, 'a current archive is silent');
+
+	spew(File::Spec->catfile($downloads, 'old.xml'), report_xml({'ip' => '192.0.2.1'}));
+	(undef, undef, $err) = run_script();
+	unlike($err, qr/may have stopped/, 'even when an old report is still in Downloads');
+};
+
+subtest '--help' => sub {
+	my ($status, $out) = run_script('--help');
+	is($status, 0, 'exits 0');
+	like($out, qr/--no-whois/, 'and lists the options');
 };
 
 done_testing();

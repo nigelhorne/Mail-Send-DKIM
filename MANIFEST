@@ -13,6 +13,7 @@ Makefile.PL
 MANIFEST
 MANIFEST.SKIP
 README.md
+SECURITY.md
 t/dmarc-check-mail.t
 t/dmarc-report.t
 t/dmarc-summary.t
