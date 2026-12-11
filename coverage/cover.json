@@ -4,1256 +4,1300 @@
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832073.10011,
+         "finish" : 1797008866.07382,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832032.84778,
-         "version" : "0.005.0"
+         "start" : 1797008834.59017,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832032.97182,
+         "finish" : 1797008834.68372,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832032.97172,
-         "version" : "0.005.0"
+         "start" : 1797008834.68361,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832037.97638,
+         "finish" : 1797008838.38903,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/dmarc-check-mail.t",
-         "start" : 1796832033.19769,
-         "version" : "0.005.0"
+         "start" : 1797008834.85601,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832033.62521,
+         "finish" : 1797008835.15306,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832033.45301,
-         "version" : "0.005.0"
+         "start" : 1797008835.02564,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832034.0976,
+         "finish" : 1797008835.51783,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832033.92985,
-         "version" : "0.005.0"
+         "start" : 1797008835.38597,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832034.39218,
+         "finish" : 1797008835.74141,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832034.39144,
-         "version" : "0.005.0"
+         "start" : 1797008835.7408,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832034.58547,
+         "finish" : 1797008835.8806,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832034.5847,
-         "version" : "0.005.0"
+         "start" : 1797008835.87994,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832034.77704,
+         "finish" : 1797008836.02198,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832034.7763,
-         "version" : "0.005.0"
+         "start" : 1797008836.02127,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832034.96999,
+         "finish" : 1797008836.16637,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832034.96915,
-         "version" : "0.005.0"
+         "start" : 1797008836.1657,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832035.16835,
+         "finish" : 1797008836.30377,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832035.16596,
-         "version" : "0.005.0"
+         "start" : 1797008836.30135,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832035.36885,
+         "finish" : 1797008836.45361,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832035.3631,
-         "version" : "0.005.0"
+         "start" : 1797008836.44817,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832035.56927,
+         "finish" : 1797008836.6089,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832035.56338,
-         "version" : "0.005.0"
+         "start" : 1797008836.60328,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832035.76393,
+         "finish" : 1797008836.7528,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832035.76333,
-         "version" : "0.005.0"
+         "start" : 1797008836.75231,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832035.95383,
+         "finish" : 1797008836.89284,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832035.95323,
-         "version" : "0.005.0"
+         "start" : 1797008836.89233,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832036.14344,
+         "finish" : 1797008837.0344,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832036.14283,
-         "version" : "0.005.0"
+         "start" : 1797008837.03388,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832036.33459,
+         "finish" : 1797008837.18021,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832036.33395,
-         "version" : "0.005.0"
+         "start" : 1797008837.1797,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832036.56112,
+         "finish" : 1797008837.32132,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832036.56047,
-         "version" : "0.005.0"
+         "start" : 1797008837.32081,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832036.75314,
+         "finish" : 1797008837.4651,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832036.75253,
-         "version" : "0.005.0"
+         "start" : 1797008837.46452,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832036.94459,
+         "finish" : 1797008837.60991,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832036.94393,
-         "version" : "0.005.0"
+         "start" : 1797008837.60936,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832037.13356,
+         "finish" : 1797008837.75239,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832037.13294,
-         "version" : "0.005.0"
+         "start" : 1797008837.75189,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832037.3264,
+         "finish" : 1797008837.8945,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832037.32574,
-         "version" : "0.005.0"
+         "start" : 1797008837.89396,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832037.52573,
+         "finish" : 1797008838.03576,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832037.51998,
-         "version" : "0.005.0"
+         "start" : 1797008838.03059,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832037.72696,
+         "finish" : 1797008838.1799,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832037.7211,
-         "version" : "0.005.0"
+         "start" : 1797008838.1746,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832037.92094,
+         "finish" : 1797008838.34583,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-check-mail.pl",
-         "start" : 1796832037.92038,
-         "version" : "0.005.0"
+         "start" : 1797008838.34516,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832045.33766,
+         "finish" : 1797008844.75417,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/dmarc-report.t",
-         "start" : 1796832038.28896,
-         "version" : "0.005.0"
+         "start" : 1797008838.61492,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832038.5042,
+         "finish" : 1797008838.76273,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832038.49862,
-         "version" : "0.005.0"
+         "start" : 1797008838.75867,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832038.80981,
+         "finish" : 1797008838.9858,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832038.80283,
-         "version" : "0.005.0"
+         "start" : 1797008838.98065,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832039.11617,
+         "finish" : 1797008839.20969,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832039.10937,
-         "version" : "0.005.0"
+         "start" : 1797008839.20463,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832039.4243,
+         "finish" : 1797008839.43728,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832039.41748,
-         "version" : "0.005.0"
+         "start" : 1797008839.43215,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832039.7282,
+         "finish" : 1797008839.65902,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832039.72272,
-         "version" : "0.005.0"
+         "start" : 1797008839.655,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832040.0296,
+         "finish" : 1797008839.88026,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832040.02409,
-         "version" : "0.005.0"
+         "start" : 1797008839.87631,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832040.33361,
+         "finish" : 1797008840.10219,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832040.32805,
-         "version" : "0.005.0"
+         "start" : 1797008840.09802,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832040.63352,
+         "finish" : 1797008840.33423,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832040.62799,
-         "version" : "0.005.0"
+         "start" : 1797008840.33007,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832040.94394,
+         "finish" : 1797008840.57017,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832040.92904,
-         "version" : "0.005.0"
+         "start" : 1797008840.55948,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832041.25772,
+         "finish" : 1797008840.79855,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832041.24513,
-         "version" : "0.005.0"
+         "start" : 1797008840.78941,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832041.56236,
+         "finish" : 1797008841.03239,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832041.55689,
-         "version" : "0.005.0"
+         "start" : 1797008841.01082,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832041.86315,
+         "finish" : 1797008841.27287,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832041.85754,
-         "version" : "0.005.0"
+         "start" : 1797008841.25094,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832042.16433,
+         "finish" : 1797008841.51686,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832042.1588,
-         "version" : "0.005.0"
+         "start" : 1797008841.49437,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832042.46708,
+         "finish" : 1797008841.74011,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832042.46154,
-         "version" : "0.005.0"
+         "start" : 1797008841.73583,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832042.77511,
+         "finish" : 1797008841.97105,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832042.76964,
-         "version" : "0.005.0"
+         "start" : 1797008841.96692,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832043.07284,
+         "finish" : 1797008842.19534,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832043.0723,
-         "version" : "0.005.0"
+         "start" : 1797008842.19116,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832043.36903,
+         "finish" : 1797008842.4233,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832043.36857,
-         "version" : "0.005.0"
+         "start" : 1797008842.4192,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832043.70856,
+         "finish" : 1797008842.65349,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832043.67743,
-         "version" : "0.005.0"
+         "start" : 1797008842.64961,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832044.01423,
+         "finish" : 1797008842.86888,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832044.00865,
-         "version" : "0.005.0"
+         "start" : 1797008842.86493,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832044.31219,
+         "finish" : 1797008843.08747,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832044.31158,
-         "version" : "0.005.0"
+         "start" : 1797008843.08693,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832044.61022,
+         "finish" : 1797008843.30936,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832044.60897,
-         "version" : "0.005.0"
+         "start" : 1797008843.30894,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832044.91287,
+         "finish" : 1797008843.54221,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832044.90738,
-         "version" : "0.005.0"
+         "start" : 1797008843.52058,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832045.24058,
+         "finish" : 1797008843.76287,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
-         "start" : 1796832045.20839,
-         "version" : "0.005.0"
+         "start" : 1797008843.75874,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832052.98829,
+         "finish" : 1797008843.98082,
+         "name" : "Mail-Send-DKIM",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
+         "start" : 1797008843.98025,
+         "version" : "0.005.1"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
+         "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
+         "finish" : 1797008844.21087,
+         "name" : "Mail-Send-DKIM",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
+         "start" : 1797008844.20969,
+         "version" : "0.005.1"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
+         "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
+         "finish" : 1797008844.43787,
+         "name" : "Mail-Send-DKIM",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
+         "start" : 1797008844.43381,
+         "version" : "0.005.1"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
+         "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
+         "finish" : 1797008844.68062,
+         "name" : "Mail-Send-DKIM",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-report.pl",
+         "start" : 1797008844.65767,
+         "version" : "0.005.1"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
+         "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
+         "finish" : 1797008850.37402,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/dmarc-summary.t",
-         "start" : 1796832045.67824,
-         "version" : "0.005.0"
+         "start" : 1797008845.01277,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832045.90556,
+         "finish" : 1797008845.18561,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832045.88574,
-         "version" : "0.005.0"
+         "start" : 1797008845.16835,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832046.23822,
+         "finish" : 1797008845.42598,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832046.21847,
-         "version" : "0.005.0"
+         "start" : 1797008845.40865,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832046.57118,
+         "finish" : 1797008845.66043,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832046.55141,
-         "version" : "0.005.0"
+         "start" : 1797008845.64356,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832046.89311,
+         "finish" : 1797008845.89173,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832046.88504,
-         "version" : "0.005.0"
+         "start" : 1797008845.88426,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832047.22814,
+         "finish" : 1797008846.14275,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832047.20809,
-         "version" : "0.005.0"
+         "start" : 1797008846.12549,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832047.56121,
+         "finish" : 1797008846.38148,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832047.54361,
-         "version" : "0.005.0"
+         "start" : 1797008846.36575,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832047.89158,
+         "finish" : 1797008846.62748,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832047.87446,
-         "version" : "0.005.0"
+         "start" : 1797008846.61055,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832048.20819,
+         "finish" : 1797008846.92193,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832048.20014,
-         "version" : "0.005.0"
+         "start" : 1797008846.91445,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832048.52568,
+         "finish" : 1797008847.15392,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832048.51746,
-         "version" : "0.005.0"
+         "start" : 1797008847.14624,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832048.90991,
+         "finish" : 1797008847.3925,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832048.90162,
-         "version" : "0.005.0"
+         "start" : 1797008847.38495,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832049.22736,
+         "finish" : 1797008847.62295,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832049.21899,
-         "version" : "0.005.0"
+         "start" : 1797008847.61571,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832049.54577,
+         "finish" : 1797008847.84264,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832049.5377,
-         "version" : "0.005.0"
+         "start" : 1797008847.8356,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832049.88454,
+         "finish" : 1797008848.08041,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832049.85598,
-         "version" : "0.005.0"
+         "start" : 1797008848.0607,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832050.20359,
+         "finish" : 1797008848.31502,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832050.19406,
-         "version" : "0.005.0"
+         "start" : 1797008848.30659,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832050.52139,
+         "finish" : 1797008848.54538,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832050.512,
-         "version" : "0.005.0"
+         "start" : 1797008848.53694,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832051.30084,
+         "finish" : 1797008849.11469,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832051.02563,
-         "version" : "0.005.0"
+         "start" : 1797008848.89237,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832051.6198,
+         "finish" : 1797008849.35141,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832051.61155,
-         "version" : "0.005.0"
+         "start" : 1797008849.34392,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832051.93591,
+         "finish" : 1797008849.58993,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832051.93211,
-         "version" : "0.005.0"
+         "start" : 1797008849.58695,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832052.24538,
+         "finish" : 1797008849.82825,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832052.23857,
-         "version" : "0.005.0"
+         "start" : 1797008849.82325,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832052.56333,
+         "finish" : 1797008850.06313,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832052.54861,
-         "version" : "0.005.0"
+         "start" : 1797008850.05114,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832052.88676,
+         "finish" : 1797008850.29912,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/dmarc-summary",
-         "start" : 1796832052.87267,
-         "version" : "0.005.0"
+         "start" : 1797008850.28879,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832060.71015,
+         "finish" : 1797008856.26972,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/dmarc-weekly.t",
-         "start" : 1796832053.57351,
-         "version" : "0.005.0"
+         "start" : 1797008850.78197,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832053.79591,
+         "finish" : 1797008850.94538,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832053.78529,
-         "version" : "0.005.0"
+         "start" : 1797008850.93791,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832054.11609,
+         "finish" : 1797008851.19198,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832054.11037,
-         "version" : "0.005.0"
+         "start" : 1797008851.18017,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832054.43108,
+         "finish" : 1797008851.42204,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832054.43054,
-         "version" : "0.005.0"
+         "start" : 1797008851.42154,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832054.74334,
+         "finish" : 1797008851.65788,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832054.74285,
-         "version" : "0.005.0"
+         "start" : 1797008851.6574,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832055.06126,
+         "finish" : 1797008851.91073,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832055.05557,
-         "version" : "0.005.0"
+         "start" : 1797008851.90637,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832055.37832,
+         "finish" : 1797008852.16424,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832055.37259,
-         "version" : "0.005.0"
+         "start" : 1797008852.15991,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832055.70098,
+         "finish" : 1797008852.41913,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832055.69527,
-         "version" : "0.005.0"
+         "start" : 1797008852.41486,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832055.97101,
+         "finish" : 1797008852.6322,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832055.97093,
-         "version" : "0.005.0"
+         "start" : 1797008852.63212,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832056.14309,
+         "finish" : 1797008852.76187,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832056.14301,
-         "version" : "0.005.0"
+         "start" : 1797008852.7618,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832056.32174,
+         "finish" : 1797008852.89729,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832056.32166,
-         "version" : "0.005.0"
+         "start" : 1797008852.89721,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832056.4996,
+         "finish" : 1797008853.03269,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832056.49952,
-         "version" : "0.005.0"
+         "start" : 1797008853.03262,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832056.86651,
+         "finish" : 1797008853.27495,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832056.86062,
-         "version" : "0.005.0"
+         "start" : 1797008853.2709,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832057.29784,
+         "finish" : 1797008853.59297,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/mail-dkim",
-         "start" : 1796832057.26239,
-         "version" : "0.005.0"
+         "start" : 1797008853.56431,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832057.71297,
+         "finish" : 1797008853.89884,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832057.70721,
-         "version" : "0.005.0"
+         "start" : 1797008853.89471,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832058.14945,
+         "finish" : 1797008854.21612,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/mail-dkim",
-         "start" : 1796832058.10703,
-         "version" : "0.005.0"
+         "start" : 1797008854.18741,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832058.50892,
+         "finish" : 1797008854.48831,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832058.50316,
-         "version" : "0.005.0"
+         "start" : 1797008854.48404,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832058.83588,
+         "finish" : 1797008854.7737,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832058.83002,
-         "version" : "0.005.0"
+         "start" : 1797008854.7694,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832059.16446,
+         "finish" : 1797008855.03256,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
-         "run" : "/tmp/nAh9HDoGeS/installed-prefix/bin/dmarc-report.pl",
-         "start" : 1796832059.15887,
-         "version" : "0.005.0"
+         "run" : "/tmp/2h3ue4poua/installed-prefix/bin/dmarc-report.pl",
+         "start" : 1797008855.02834,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832059.5095,
+         "finish" : 1797008855.3314,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
-         "run" : "/tmp/nAh9HDoGeS/installed-prefix/bin/dmarc-report.pl",
-         "start" : 1796832059.50391,
-         "version" : "0.005.0"
+         "run" : "/tmp/2h3ue4poua/installed-prefix/bin/dmarc-report.pl",
+         "start" : 1797008855.32723,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832059.94102,
+         "finish" : 1797008855.68049,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
-         "run" : "/tmp/nAh9HDoGeS/installed-prefix/bin/mail-dkim",
-         "start" : 1796832059.90549,
-         "version" : "0.005.0"
+         "run" : "/tmp/2h3ue4poua/installed-prefix/bin/mail-dkim",
+         "start" : 1797008855.63474,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832060.29237,
-         "name" : "Mail-Send-DKIM",
-         "perl" : "5.40.5",
-         "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832060.29164,
-         "version" : "0.005.0"
-      },
-      {
-         "OS" : "linux",
-         "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
-         "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832060.60181,
+         "finish" : 1797008855.94604,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
-         "start" : 1796832060.60047,
-         "version" : "0.005.0"
+         "start" : 1797008855.94533,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832064.38036,
+         "finish" : 1797008856.18237,
+         "name" : "Mail-Send-DKIM",
+         "perl" : "5.40.5",
+         "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/bin/dmarc-report.pl",
+         "start" : 1797008856.18107,
+         "version" : "0.005.1"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
+         "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
+         "finish" : 1797008859.53144,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/function.t",
-         "start" : 1796832061.19272,
-         "version" : "0.005.0"
+         "start" : 1797008856.63085,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832065.21407,
+         "finish" : 1797008860.15831,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/headers.t",
-         "start" : 1796832065.09102,
-         "version" : "0.005.0"
+         "start" : 1797008860.06266,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832065.78601,
+         "finish" : 1797008860.59178,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/i18n.t",
-         "start" : 1796832065.73772,
-         "version" : "0.005.0"
+         "start" : 1797008860.55251,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832069.7774,
+         "finish" : 1797008863.56423,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/locales.t",
-         "start" : 1796832066.13486,
-         "version" : "0.005.0"
+         "start" : 1797008860.85555,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832066.52569,
+         "finish" : 1797008861.09766,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832066.50372,
-         "version" : "0.005.0"
+         "start" : 1797008861.07844,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832066.96917,
+         "finish" : 1797008861.44095,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832066.94981,
-         "version" : "0.005.0"
+         "start" : 1797008861.42551,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832067.41292,
+         "finish" : 1797008861.77823,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832067.39083,
-         "version" : "0.005.0"
+         "start" : 1797008861.7594,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832067.8604,
+         "finish" : 1797008862.12102,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832067.84032,
-         "version" : "0.005.0"
+         "start" : 1797008862.10607,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832068.3067,
+         "finish" : 1797008862.45616,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832068.28454,
-         "version" : "0.005.0"
+         "start" : 1797008862.43778,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832068.75254,
+         "finish" : 1797008862.7909,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832068.73291,
-         "version" : "0.005.0"
+         "start" : 1797008862.77586,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832069.19755,
+         "finish" : 1797008863.1296,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832069.17522,
-         "version" : "0.005.0"
+         "start" : 1797008863.11082,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832069.64511,
+         "finish" : 1797008863.46732,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796832069.62544,
-         "version" : "0.005.0"
+         "start" : 1797008863.45225,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832071.98639,
+         "finish" : 1797008865.21092,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/mail-dkim.t",
-         "start" : 1796832070.18158,
-         "version" : "0.005.0"
+         "start" : 1797008863.8675,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832071.37413,
+         "finish" : 1797008864.74321,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/mail-dkim",
-         "start" : 1796832071.3381,
-         "version" : "0.005.0"
+         "start" : 1797008864.71345,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832071.83239,
+         "finish" : 1797008865.09461,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM/t/../bin/mail-dkim",
-         "start" : 1796832071.80697,
-         "version" : "0.005.0"
+         "start" : 1797008865.07282,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832072.40997,
+         "finish" : 1797008865.5269,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/pod-code.t",
-         "start" : 1796832072.38613,
-         "version" : "0.005.0"
+         "start" : 1797008865.50959,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832072.65539,
+         "finish" : 1797008865.71237,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/pod-coverage.t",
-         "start" : 1796832072.6522,
-         "version" : "0.005.0"
+         "start" : 1797008865.70893,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832072.8648,
+         "finish" : 1797008865.88865,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/pod-links.t",
-         "start" : 1796832072.86458,
-         "version" : "0.005.0"
+         "start" : 1797008865.88838,
+         "version" : "0.005.1"
       },
       {
          "OS" : "linux",
          "abstract" : "Sign mail with DKIM, and summarise DMARC reports",
          "dir" : "/home/runner/work/Mail-Send-DKIM/Mail-Send-DKIM",
-         "finish" : 1796832073.06409,
+         "finish" : 1797008866.0432,
          "name" : "Mail-Send-DKIM",
          "perl" : "5.40.5",
          "run" : "t/readme.t",
-         "start" : 1796832073.06386,
-         "version" : "0.005.0"
+         "start" : 1797008866.04294,
+         "version" : "0.005.1"
       }
    ],
    "summary" : {
       "Total" : {
          "branch" : {
-            "covered" : 268,
+            "covered" : 278,
             "error" : 74,
-            "percentage" : 78.3625730994152,
-            "total" : 342,
+            "percentage" : 78.9772727272727,
+            "total" : 352,
             "uncoverable" : 0
          },
          "condition" : {
-            "covered" : 178,
+            "covered" : 181,
             "error" : 98,
-            "percentage" : 64.4927536231884,
-            "total" : 276,
+            "percentage" : 64.8745519713262,
+            "total" : 279,
             "uncoverable" : 0
          },
          "statement" : {
-            "covered" : 795,
+            "covered" : 803,
             "error" : 21,
-            "percentage" : 97.4264705882353,
-            "total" : 816
+            "percentage" : 97.4514563106796,
+            "total" : 824
          },
          "subroutine" : {
             "covered" : 117,
@@ -1261,10 +1305,10 @@
             "total" : 117
          },
          "total" : {
-            "covered" : 1358,
+            "covered" : 1379,
             "error" : 193,
-            "percentage" : 87.5564152159897,
-            "total" : 1551,
+            "percentage" : 87.7226463104326,
+            "total" : 1572,
             "uncoverable" : 0
          }
       },
@@ -1304,24 +1348,24 @@
       },
       "bin/dmarc-report.pl" : {
          "branch" : {
-            "covered" : 111,
+            "covered" : 121,
             "error" : 27,
-            "percentage" : 80.4347826086957,
-            "total" : 138,
+            "percentage" : 81.7567567567568,
+            "total" : 148,
             "uncoverable" : 0
          },
          "condition" : {
-            "covered" : 38,
+            "covered" : 41,
             "error" : 19,
-            "percentage" : 66.6666666666667,
-            "total" : 57,
+            "percentage" : 68.3333333333333,
+            "total" : 60,
             "uncoverable" : 0
          },
          "statement" : {
-            "covered" : 244,
+            "covered" : 252,
             "error" : 7,
-            "percentage" : 97.2111553784861,
-            "total" : 251
+            "percentage" : 97.2972972972973,
+            "total" : 259
          },
          "subroutine" : {
             "covered" : 21,
@@ -1329,10 +1373,10 @@
             "total" : 21
          },
          "total" : {
-            "covered" : 414,
+            "covered" : 435,
             "error" : 53,
-            "percentage" : 88.6509635974304,
-            "total" : 467,
+            "percentage" : 89.1393442622951,
+            "total" : 488,
             "uncoverable" : 0
          }
       },
