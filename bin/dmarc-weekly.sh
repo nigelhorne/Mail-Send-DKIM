@@ -30,6 +30,21 @@ The archive is deliberately outside the reports directory, which is a downloads
 folder; only the files the report says it read are moved, because such a folder
 also holds things that are not reports.
 
+Once the reports are in the archive, the abuse step reads them.  It runs
+C<dmarc_abuse>, from the separate Email::Abuse::Investigator distribution,
+which writes an X-ARF abuse report for every address that forged one of the
+domains.  It reads only the reports that no earlier run has reported, which it
+learns from C<DMARC_ABUSE_SEEN>, so a report that stays in the archive is
+reported once, not every week.  A report that was archived compressed, as
+C<.xml.gz> or C<.zip>, is turned into abuse reports too.  The files it writes
+are for a person to send: nothing here sends them.
+
+When that programme is not installed nothing happens and nothing is said: the
+two distributions are separate, and a machine that only checks DMARC is the
+normal case.  A week with nothing to report has no forgeries either, so the
+abuse step does not run then, and reports left in place by C<DMARC_ARCHIVE=0>
+are not turned into abuse reports at all.
+
 The alert goes out through the first transport that works: C<MAIL_COMMAND>, then
 the site's signer, then mail(1), mailx(1) and sendmail(1).
 
@@ -116,6 +131,32 @@ them can, plain C<perl> is used, so that the run fails with the module's own
 complaint - logged and mailed - rather than the week going unchecked without a
 word.
 
+=item C<DMARC_ABUSE>
+
+The abuse step.  C<0> turns it off.  A path names the programme to run.
+Unset, or C<1>, looks for C<dmarc_abuse> beside this script, then on C<PATH>,
+then in the perlbrew perls.  It is run with the perl chosen under C<PERL> when
+it is a perl script, because a cron job's C<PATH> finds a perl without its
+modules.  C<1> when nothing is found is reported on standard error; leaving it
+unset says nothing.
+
+=item C<DMARC_ABUSE_CONTACT>
+
+The address the abuse reports come from, which an abuse desk answers.  Default
+C<DMARC_CONTACT>, then C<MAIL_FROM>.
+
+=item C<DMARC_ABUSE_OUT>
+
+Where the abuse reports are written.  Default
+C<$HOME/dmarc-abuse/YYYY-MM-DD>, the day of the run.  The files are not sent.
+
+=item C<DMARC_ABUSE_SEEN>
+
+The file that names the archived reports already turned into abuse reports.
+Default C<$HOME/.dmarc-abuse-seen>.  A report is named there only after
+C<dmarc_abuse> says it read it, so a run that stopped early is tried again.
+Delete a line to report that report again.
+
 =item C<DRY_RUN>
 
 Set to 1 to rehearse: print what would be mailed and how many reports would be
@@ -141,10 +182,15 @@ Failing to tidy up - an archive directory that cannot be created, a report that
 cannot be moved - is reported on standard error and does not change the status
 either: the week's finding is what the status is for.
 
+The abuse step does not change the status for the same reason: a forgery it
+finds is a week that already needed looking at, and a step that fails is
+reported on standard error and in the alert.
+
 =head1 SEE ALSO
 
 C<dmarc-report.pl>, which does the summarising; C<mail-dkim>, which signs the
-alert; and C<dmarc-check-mail.pl>, which tests a host's mail from outside.
+alert; C<dmarc_abuse>, which turns the archived reports into abuse reports; and
+C<dmarc-check-mail.pl>, which tests a host's mail from outside.
 
 =head1 AUTHOR
 
@@ -192,6 +238,30 @@ find_perl()
 	done
 }
 
+# dmarc_abuse is a programme of its own distribution, installed wherever that
+# distribution went: beside this one only when the site put them together, and
+# otherwise in the bin of the perl that installed it.
+find_dmarc_abuse()
+{
+	{
+		printf '%s\n' "$SELF_DIR/dmarc_abuse"
+		command -v dmarc_abuse 2>/dev/null
+		ls -1d "$HOME"/perl5/perlbrew/perls/*/bin/dmarc_abuse 2>/dev/null | sort -r
+	} | while IFS= read -r candidate; do
+		[ -x "$candidate" ] || continue
+		printf '%s\n' "$candidate"
+		break
+	done
+}
+
+# A perl script is run with the perl chosen above, because its own #! line says
+# "#!/usr/bin/env perl", and a cron job's PATH finds the system perl, which
+# does not have the modules.
+is_perl_script()
+{
+	head -n 1 "$1" 2>/dev/null | grep -q perl
+}
+
 if [ -z "${PERL:-}" ]; then
 	PERL=$(find_perl)
 fi
@@ -237,14 +307,19 @@ if [ "${1:-}" = '--crontab' ]; then
 	printf '0 6 * * 1 DMARC_EXPECTED=%s MAIL_TO=%s PERL=%s %s\n' \
 		"${DMARC_EXPECTED:-192.0.2.10}" "$MAIL_TO" "$cron_perl" "$SELF"
 	printf '# Add DMARC_DIR=... and DMARC_ARCHIVE_DIR=... if they are not the defaults.\n'
+	printf '# The archive is then turned into abuse reports when dmarc_abuse is installed.\n'
 	exit 0
 fi
 
 MOVED=0
+abuse_note=
 
 # A temporary file per run, so two runs cannot tread on each other's list.
 LIST=$(mktemp "${TMPDIR:-/tmp}/dmarc-read.XXXXXX") || LIST=
-trap 'if [ -n "${LIST:-}" ]; then rm -f "$LIST"; fi' EXIT HUP INT TERM
+# abuse_tmp holds the lists and the links the abuse step makes, and is a
+# directory so that one removal takes the lot.
+abuse_tmp=
+trap 'if [ -n "${LIST:-}" ]; then rm -f "$LIST"; fi; if [ -n "${abuse_tmp:-}" ]; then rm -rf "$abuse_tmp"; fi' EXIT HUP INT TERM
 
 if [ -n "$LIST" ]; then
 	output=$("$PERL" "$REPORT" -d "$REPORTS" --file-list "$LIST" 2>&1)
@@ -287,6 +362,138 @@ archive_reports()
 	return 0
 }
 
+# Turn the archived reports into abuse reports, once each.  dmarc_abuse reads a
+# directory, so the reports that no earlier run has reported are linked into
+# one and it reads only those; --file-list then says exactly which ones it did
+# read, and only those are marked done.  The state file holds the archive's own
+# report names, which carry the reporter, the domain and the period, so that
+# two different reports cannot share a name.
+abuse_hook()
+{
+	abuse_note=
+
+	if [ "${DMARC_ABUSE:-}" = 0 ]; then
+		return 0
+	fi
+
+	case "${DMARC_ABUSE:-}" in
+		''|1)
+			abuse_program=$(find_dmarc_abuse)
+			if [ -z "$abuse_program" ] && [ "${DMARC_ABUSE:-}" = 1 ]; then
+				echo 'dmarc-weekly: DMARC_ABUSE=1, but no dmarc_abuse programme was found' >&2
+			fi
+			;;
+		*)
+			abuse_program=$DMARC_ABUSE
+			if [ ! -x "$abuse_program" ]; then
+				echo "dmarc-weekly: DMARC_ABUSE is not an executable programme: $abuse_program" >&2
+				abuse_program=
+			fi
+			;;
+	esac
+	if [ -z "$abuse_program" ] || [ ! -d "$ARCHIVE" ]; then
+		return 0
+	fi
+
+	abuse_seen=${DMARC_ABUSE_SEEN:-$HOME/.dmarc-abuse-seen}
+	abuse_out=${DMARC_ABUSE_OUT:-$HOME/dmarc-abuse/$(date +%Y-%m-%d)}
+	# An abuse desk answers the address the report comes from, so the alert's
+	# own sender is the fallback.
+	abuse_contact=${DMARC_ABUSE_CONTACT:-${DMARC_CONTACT:-$FROM}}
+
+	abuse_tmp=$(mktemp -d "${TMPDIR:-/tmp}/dmarc-abuse.XXXXXX") || abuse_tmp=
+	if [ -z "$abuse_tmp" ]; then
+		echo 'dmarc-weekly: cannot make a temporary directory for the abuse step' >&2
+		return 0
+	fi
+
+	# A report may be archived compressed, as .xml.gz or .zip, and dmarc_abuse
+	# reads those too, so every name a report can have is linked.
+	: > "$abuse_tmp/all"
+	for archived in "$ARCHIVE"/*.xml "$ARCHIVE"/*.xml.gz "$ARCHIVE"/*.zip; do
+		[ -f "$archived" ] || continue
+		basename "$archived" >> "$abuse_tmp/all"
+	done
+
+	if [ -s "$abuse_seen" ]; then
+		grep -vxF -f "$abuse_seen" "$abuse_tmp/all" > "$abuse_tmp/unseen"
+	else
+		cp "$abuse_tmp/all" "$abuse_tmp/unseen"
+	fi
+
+	new_reports=$(grep -c . "$abuse_tmp/unseen" 2>/dev/null) || new_reports=0
+	if [ "$new_reports" -eq 0 ]; then
+		return 0
+	fi
+
+	if [ "${DRY_RUN:-0}" = 1 ]; then
+		abuse_note="Would turn $new_reports archived report(s) into abuse reports in $abuse_out."
+		return 0
+	fi
+
+	# A state file that cannot be written would report the same reports every
+	# week, so it is tried before anything is reported.
+	if ! : >> "$abuse_seen" 2>/dev/null; then
+		echo "dmarc-weekly: cannot write $abuse_seen: the abuse step was skipped" >&2
+		return 0
+	fi
+
+	mkdir "$abuse_tmp/reports" || {
+		echo 'dmarc-weekly: cannot make the abuse step a directory to read' >&2
+		return 0
+	}
+	while IFS= read -r name; do
+		[ -n "$name" ] || continue
+		if ! ln -s "$ARCHIVE/$name" "$abuse_tmp/reports/$name"; then
+			echo "dmarc-weekly: cannot link $ARCHIVE/$name for the abuse step" >&2
+			return 0
+		fi
+	done < "$abuse_tmp/unseen"
+
+	# The list is empty here, which is what dmarc_abuse requires: it is written
+	# and never read.
+	: > "$abuse_tmp/read"
+	# Positional parameters, so that neither an address nor a directory holding
+	# a space is cut in two on the way.
+	set -- --dir "$abuse_tmp/reports" --out "$abuse_out" --file-list "$abuse_tmp/read"
+	if [ -n "$abuse_contact" ]; then
+		set -- "$@" --contact "$abuse_contact"
+	fi
+
+	if is_perl_script "$abuse_program"; then
+		abuse_output=$("$PERL" "$abuse_program" "$@" 2>&1)
+	else
+		abuse_output=$("$abuse_program" "$@" 2>&1)
+	fi
+	abuse_status=$?
+
+	case "$abuse_status" in
+		0|1)
+			# Only what it says it read is marked, so a run that stopped
+			# before writing is tried again rather than forgotten.
+			if [ -s "$abuse_tmp/read" ]; then
+				while IFS= read -r read_report; do
+					[ -n "$read_report" ] || continue
+					basename "$read_report"
+				done < "$abuse_tmp/read" >> "$abuse_seen"
+			fi
+			if [ "$abuse_status" -eq 1 ]; then
+				abuse_note="Abuse reports for $new_reports archived report(s) are in $abuse_out; send them by hand."
+				if [ -n "$abuse_output" ]; then
+					abuse_note="$abuse_note
+$abuse_output"
+				fi
+			fi
+			;;
+		*)
+			abuse_note="The abuse step failed: $abuse_output"
+			echo "dmarc-weekly: the abuse step exited $abuse_status: $abuse_output" >&2
+			;;
+	esac
+
+	return 0
+}
+
 # Nothing new this week is the normal quiet outcome once the previous reports
 # have been archived, so it is not a failure to report.
 case "$status" in
@@ -321,7 +528,11 @@ filed; both are listed again under 'Filed by policy'.
 $output"
 
 if [ "${DRY_RUN:-0}" = 1 ]; then
+	abuse_hook
 	printf 'would mail %s\n%s\n' "$MAIL_TO" "$message"
+	if [ -n "$abuse_note" ]; then
+		printf '%s\n' "$abuse_note"
+	fi
 	# grep -c exits 1 when it counts nothing, so the count is kept before its
 	# status is allowed to matter; an unreadable list means nothing to move.
 	count=$(grep -c . "$LIST" 2>/dev/null) || count=0
@@ -333,6 +544,15 @@ archive_reports
 if [ "$MOVED" -gt 0 ]; then
 	message="$message
 $MOVED report(s) moved to $ARCHIVE."
+fi
+
+# After the archiving, because that is where the reports it reads are, and
+# before the mail, so that what it wrote is in the alert.
+abuse_hook
+if [ -n "$abuse_note" ]; then
+	message="$message
+
+$abuse_note"
 fi
 
 sent=0
