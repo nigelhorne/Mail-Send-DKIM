@@ -2,6 +2,14 @@ Revision history for Mail::Send::DKIM - Sign mail with DKIM, and summarise DMARC
 
 0.005.2
 	[ Enhancements ]
+	- dmarc-weekly.sh puts the blank line between the alert's headers and its
+	  body, which the command substitution that built the headers was
+	  stripping, so every transport received one long Subject line
+	- dmarc-weekly.sh can send the alert through an SMTP relay named by
+	  MAIL_SMTP (host, or host:port with port 25 by default), using
+	  Net::SMTP.  It is tried after MAIL_COMMAND and before the signer, for a
+	  host with no local sendmail(1); a relay that fails warns on stderr and
+	  falls through to the next transport
 	- dmarc-weekly.sh turns the reports it has archived into X-ARF abuse
 	  reports, by running dmarc_abuse from Email::Abuse::Investigator when it
 	  is installed.  Each archived report is reported once, so a report that

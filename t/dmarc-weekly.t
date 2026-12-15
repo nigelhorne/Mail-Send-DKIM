@@ -19,6 +19,8 @@ use File::Copy qw(copy);
 use File::Path qw(make_path);
 use File::Spec;
 use File::Temp qw(tempdir);
+use IO::Select;
+use IO::Socket::INET;
 
 my $WRAPPER = File::Spec->catfile(dirname(File::Spec->rel2abs($0)), File::Spec->updir(), 'bin', 'dmarc-weekly.sh');
 my $EXPECTED = '192.0.2.10';
@@ -146,7 +148,7 @@ sub run_wrapper
 		foreach my $name (qw(DMARC_ARCHIVE_DIR DMARC_ARCHIVE DRY_RUN
 				DMARC_ABUSE DMARC_ABUSE_CONTACT DMARC_ABUSE_OUT DMARC_ABUSE_SEEN DMARC_CONTACT
 				ABUSE_STUB_EXIT
-				DKIM_DOMAINS DKIM_KEYDIR DKIM_SELECTOR SENDMAIL MAIL_FROM MAIL_DKIM PERL)) {
+				DKIM_DOMAINS DKIM_KEYDIR DKIM_SELECTOR SENDMAIL MAIL_FROM MAIL_DKIM MAIL_SMTP PERL)) {
 			delete($ENV{$name}) unless(exists($set{$name}));
 		}
 		open(STDOUT, '>', $out) or exit 127;
@@ -680,6 +682,155 @@ subtest 'the archive is turned into abuse reports, once each' => sub {
 	is(scalar(@second), 2, 'the abuse step ran again');
 	is($second[1][1], 'later.xml', 'over the new report only');
 	like($mail, qr/Abuse reports for 1 archived report\(s\)/, 'and the alert counts one report, not three');
+};
+
+# A stub SMTP server on the loopback address: it says yes to everything and
+# writes the conversation to a file, so a test can see what was sent.
+sub fake_smtp
+{
+	my $log = File::Spec->catfile($main::TMP, 'smtp-' . int(rand(1_000_000)) . '.txt');
+
+	my $server = IO::Socket::INET->new(
+		'LocalAddr' => '127.0.0.1',
+		'LocalPort' => 0,
+		'Proto'     => 'tcp',
+		'Listen'    => 5,
+		'ReuseAddr' => 1,
+	) or die "Cannot listen on the loopback address: $!";
+
+	my $port = $server->sockport();
+
+	my $pid = fork();
+	die "fork: $!" unless(defined($pid));
+
+	unless($pid) {
+		open(my $log_fh, '>', $log) or exit 1;
+		my $selector = IO::Select->new($server);
+		# A quiet second ends the server when nobody connects, so a test
+		# never waits on it.
+		while(my @ready = $selector->can_read(1)) {
+			my $client = $server->accept() or last;
+			print {$client} "220 test.invalid ESMTP ready\r\n";
+			while(my $line = <$client>) {
+				print {$log_fh} $line;
+				if($line =~ /^(?:EHLO|HELO)\b/i) {
+					print {$client} "250 test.invalid\r\n";
+				} elsif($line =~ /^DATA\b/i) {
+					print {$client} "354 Go ahead\r\n";
+					while(my $body = <$client>) {
+						print {$log_fh} $body;
+						last if($body eq ".\r\n" || $body eq ".\n");
+					}
+					print {$client} "250 Queued\r\n";
+				} elsif($line =~ /^QUIT\b/i) {
+					print {$client} "221 Bye\r\n";
+					last;
+				} else {
+					print {$client} "250 OK\r\n";
+				}
+			}
+			close($client);
+			last;
+		}
+		close($log_fh);
+		exit 0;
+	}
+
+	close($server);
+
+	return ($port, $pid, $log);
+}
+
+sub smtp_log
+{
+	my ($pid, $log) = @_;
+
+	waitpid($pid, 0);
+
+	return slurp($log);
+}
+
+# A loopback port with nothing listening on it.
+sub closed_port
+{
+	my $server = IO::Socket::INET->new(
+		'LocalAddr' => '127.0.0.1',
+		'LocalPort' => 0,
+		'Proto'     => 'tcp',
+		'Listen'    => 1,
+	) or die "Cannot listen on the loopback address: $!";
+	my $port = $server->sockport();
+	close($server);
+
+	return $port;
+}
+
+subtest 'MAIL_SMTP sends the alert through the named relay' => sub {
+	my $home = fresh_home('smtp');
+	my $dir = reports_dir('smtp');
+	write_file(File::Spec->catfile($dir, 'bad.xml'),
+		report_xml(name => 'bad.xml', domain => 'example.org', ip => '203.0.113.7', count => 3));
+
+	my ($port, $pid, $log) = fake_smtp();
+
+	my ($status, $out, $err, $mail) = run_wrapper(HOME => $home, DMARC_DIR => $dir,
+		MAIL_COMMAND => '', MAIL_SMTP => "127.0.0.1:$port",
+		MAIL_TO => 'alerts@example.org', MAIL_FROM => 'alerts@example.org');
+
+	is($status, 1, 'the finding still sets the exit status');
+	is($err, '', 'nothing on stderr: the relay took it') or diag($err);
+	is($mail, '', 'MAIL_COMMAND was not used');
+
+	my $convo = smtp_log($pid, $log);
+	like($convo, qr/^MAIL FROM:<alerts\@example\.org>/m, 'sent with MAIL_FROM as the envelope sender');
+	like($convo, qr/^RCPT TO:<alerts\@example\.org>/m, 'to MAIL_TO');
+	like($convo, qr/^From: alerts\@example\.org\r$/m, 'a From: header');
+	like($convo, qr/^To: alerts\@example\.org\r$/m, 'a To: header');
+	like($convo, qr/^Subject: .*needs looking at\r$/m, 'a Subject: header');
+	like($convo, qr/^Subject: [^\r]*\r\n\r\n/sm, 'with a blank line before the body');
+	like($convo, qr/203\.0\.113\.7/, 'and the finding in the body');
+	unlike($convo, qr/(?<!\r)\n/, 'every line ends with CRLF, as SMTP needs');
+};
+
+subtest 'MAIL_COMMAND wins over the SMTP relay' => sub {
+	my $home = fresh_home('smtp-order');
+	my $dir = reports_dir('smtp-order');
+	write_file(File::Spec->catfile($dir, 'bad.xml'),
+		report_xml(name => 'bad.xml', domain => 'example.org', ip => '203.0.113.7', count => 3));
+
+	my ($port, $pid, $log) = fake_smtp();
+
+	my ($status, $out, $err, $mail) = run_wrapper(HOME => $home, DMARC_DIR => $dir,
+		MAIL_SMTP => "127.0.0.1:$port",
+		MAIL_TO => 'alerts@example.org', MAIL_FROM => 'alerts@example.org');
+
+	is($status, 1, 'the finding still sets the exit status');
+	is($err, '', 'nothing on stderr') or diag($err);
+	like($mail, qr/203\.0\.113\.7/, 'MAIL_COMMAND carried the alert');
+	is(smtp_log($pid, $log), '', 'and the relay was not contacted');
+};
+
+subtest 'a relay that cannot be reached falls through to the next transport' => sub {
+	my $home = fresh_home('smtp-fail');
+	my $dir = reports_dir('smtp-fail');
+	write_file(File::Spec->catfile($dir, 'bad.xml'),
+		report_xml(name => 'bad.xml', domain => 'example.org', ip => '203.0.113.7', count => 3));
+
+	my $captured = File::Spec->catfile($home, 'signed.txt');
+	my $signer = File::Spec->catfile($home, 'signer');
+	write_file($signer, "#!/bin/sh\ncat > \"$captured\"\n");
+	chmod(0755, $signer) or die "Cannot make $signer executable: $!";
+
+	my $port = closed_port();
+	my ($status, $out, $err, $mail) = run_wrapper(HOME => $home, DMARC_DIR => $dir,
+		MAIL_COMMAND => '', MAIL_SMTP => "127.0.0.1:$port", MAIL_DKIM => $signer,
+		MAIL_TO => 'alerts@example.org', MAIL_FROM => 'alerts@example.org');
+
+	is($status, 1, 'the finding still sets the exit status');
+	like($err, qr/dmarc-weekly: MAIL_SMTP 127\.0\.0\.1:\Q$port\E/, 'the relay failure is warned about')
+		or diag($err);
+	is($mail, '', 'MAIL_COMMAND was not used');
+	like(slurp($captured), qr/203\.0\.113\.7/, 'the next transport carried the alert');
 };
 
 subtest 'a report already reported is left alone' => sub {

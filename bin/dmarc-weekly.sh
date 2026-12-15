@@ -46,7 +46,8 @@ abuse step does not run then, and reports left in place by C<DMARC_ARCHIVE=0>
 are not turned into abuse reports at all.
 
 The alert goes out through the first transport that works: C<MAIL_COMMAND>, then
-the site's signer, then mail(1), mailx(1) and sendmail(1).
+C<MAIL_SMTP> when a relay is named, then the site's signer, then mail(1),
+mailx(1) and sendmail(1).
 
 A week with no reports at all is not a failure: the report says so, and this
 exits 0 without mailing.
@@ -107,6 +108,17 @@ The envelope sender, which is also the header C<From:>.  Default C<MAIL_TO>.
 A command that reads a complete message, headers included, on standard input,
 and is used before anything else, e.g.
 C<MAIL_COMMAND='ssh mail.example.com /usr/sbin/sendmail -t'>.
+
+=item C<MAIL_SMTP>
+
+The SMTP relay the alert is sent through when C<MAIL_COMMAND> is unset or fails,
+as C<host> or C<host:port>, e.g. C<mail.example.org:587>. The port defaults to
+25. The message goes straight to the relay with L<Net::SMTP>, with C<MAIL_FROM>
+as the envelope sender and C<MAIL_TO> as the recipient, so this is the
+transport for a host with no local sendmail(1). A relay that cannot be reached,
+or refuses the message, produces a warning on standard error and falls through
+to the transports below; it does not change the exit status. Unset means no
+SMTP relay is tried.
 
 =item C<MAIL_DKIM>
 
@@ -560,7 +572,48 @@ headers=$(printf 'From: %s\nTo: %s\nSubject: %s\n\n' "$FROM" "$MAIL_TO" "$SUBJEC
 
 # A command that reads a complete message on stdin, headers included.
 if [ -n "${MAIL_COMMAND:-}" ]; then
-	printf '%s%s\n' "$headers" "$message" | sh -c "$MAIL_COMMAND" && sent=1
+	printf '%s\n\n%s\n' "$headers" "$message" | sh -c "$MAIL_COMMAND" && sent=1
+fi
+
+# The relay named by MAIL_SMTP, for a host with no local MTA.  The message is
+# sent straight to it with Net::SMTP; a relay that fails falls through to the
+# transports below, like a signer that cannot send.
+if [ "$sent" -eq 0 ] && [ -n "${MAIL_SMTP:-}" ]; then
+	printf '%s\n\n%s\n' "$headers" "$message" | "$PERL" -MNet::SMTP -e '
+		use strict;
+		use warnings;
+		my ($relay, $from, $to) = @ARGV;
+		my ($host, $port) = split(/:/, $relay, 2);
+		$port = 25 if(!defined($port) || $port eq "");
+		my $body = do { local $/; <STDIN> } // "";
+		$body =~ s/\r?\n/\r\n/g;
+		my $smtp = eval {
+			Net::SMTP->new($host, "Port" => $port, "Timeout" => 30);
+		};
+		if(!$smtp) {
+			my $why = $@ || "connection failed";
+			chomp($why);
+			print STDERR "dmarc-weekly: MAIL_SMTP $relay: $why\n";
+			exit 1;
+		}
+		my $failed = "";
+		if(!$smtp->mail($from)) {
+			$failed = "MAIL FROM refused";
+		} elsif(!$smtp->to($to)) {
+			$failed = "RCPT TO refused";
+		} elsif(!$smtp->data() || !$smtp->datasend($body) || !$smtp->dataend()) {
+			$failed = "message refused";
+		}
+		if($failed ne "") {
+			my $reply = $smtp->message() // "";
+			$reply =~ s/\s+$//;
+			print STDERR "dmarc-weekly: MAIL_SMTP $relay: $failed ($reply)\n";
+			$smtp->quit();
+			exit 1;
+		}
+		$smtp->quit();
+		exit 0;
+	' "$MAIL_SMTP" "$FROM" "$MAIL_TO" && sent=1
 fi
 
 # The site's own signer, so the alert authenticates like the rest of the mail
@@ -568,9 +621,9 @@ fi
 # through to the transports below rather than costing the week's report.
 if [ "$sent" -eq 0 ] && [ -x "$MAIL_DKIM" ]; then
 	if [ -n "$SIGNER_PERL" ]; then
-		printf '%s%s\n' "$headers" "$message" | "$SIGNER_PERL" "$MAIL_DKIM" -t -f "$FROM" && sent=1
+		printf '%s\n\n%s\n' "$headers" "$message" | "$SIGNER_PERL" "$MAIL_DKIM" -t -f "$FROM" && sent=1
 	else
-		printf '%s%s\n' "$headers" "$message" | "$MAIL_DKIM" -t -f "$FROM" && sent=1
+		printf '%s\n\n%s\n' "$headers" "$message" | "$MAIL_DKIM" -t -f "$FROM" && sent=1
 	fi
 fi
 
@@ -585,7 +638,7 @@ if [ "$sent" -eq 0 ] && command -v mailx > /dev/null 2>&1; then
 fi
 
 if [ "$sent" -eq 0 ] && command -v sendmail > /dev/null 2>&1; then
-	printf '%s%s\n' "$headers" "$message" | sendmail -t && sent=1
+	printf '%s\n\n%s\n' "$headers" "$message" | sendmail -t && sent=1
 fi
 
 if [ "$sent" -eq 0 ]; then
