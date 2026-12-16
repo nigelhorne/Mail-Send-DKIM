@@ -1,6 +1,6 @@
 Revision history for Mail::Send::DKIM - Sign mail with DKIM, and summarise DMARC reports
 
-0.005.2
+0.005.2	Wed Dec 16 11:20:10 AM EST 2026
 	[ Enhancements ]
 	- dmarc-weekly.sh puts the blank line between the alert's headers and its
 	  body, which the command substitution that built the headers was

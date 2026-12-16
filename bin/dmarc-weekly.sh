@@ -39,7 +39,7 @@ reported once, not every week.  A report that was archived compressed, as
 C<.xml.gz> or C<.zip>, is turned into abuse reports too.  The files it writes
 are for a person to send: nothing here sends them.
 
-When that programme is not installed nothing happens and nothing is said: the
+When that program is not installed nothing happens and nothing is said: the
 two distributions are separate, and a machine that only checks DMARC is the
 normal case.  A week with nothing to report has no forgeries either, so the
 abuse step does not run then, and reports left in place by C<DMARC_ARCHIVE=0>
